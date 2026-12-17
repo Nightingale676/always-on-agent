@@ -1,5 +1,6 @@
-from storage import add_memory, add_reminder, get_memories, get_reminders
+from storage import add_memory, add_reminder, add_scratchpad_item, get_memories, get_reminders, get_scratchpad_items
 from datetime_utils import normalize_reminder
+from scratchpad_bridge import MAX_ITEMS, snapshot_messages
 
 
 def create_reminder(arguments):
@@ -24,6 +25,20 @@ def create_reminder(arguments):
 def save_memory(arguments):
     add_memory(arguments.content)
     print(f"Memory saved: {arguments.content}")
+
+
+def add_scratchpad(arguments):
+    items = get_scratchpad_items()
+    if len(items) >= MAX_ITEMS:
+        print(f"Scratchpad is full for the current Pocket sync limit ({MAX_ITEMS} items).")
+        return
+    try:
+        snapshot_messages([*items, {"id": 1, "text": arguments.text, "done": 0}])
+    except ValueError as error:
+        print(f"Cannot add this item to Pocket yet: {error}")
+        return
+    item_id = add_scratchpad_item(arguments.text)
+    print(f"Scratchpad item {item_id} saved: {arguments.text}")
 
 
 def list_tasks(arguments):
@@ -58,6 +73,13 @@ def execute_tool(tool_call):
 
     if tool_call.tool == "save_memory":
         return save_memory(tool_call.arguments)
+
+    if tool_call.tool == "add_scratchpad":
+        return add_scratchpad(tool_call.arguments)
+
+    if tool_call.tool == "ask_clarification":
+        print(tool_call.arguments.question)
+        return
 
     if tool_call.tool == "list_tasks":
         return list_tasks(tool_call.arguments)

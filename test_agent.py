@@ -71,6 +71,27 @@ class AgentHarnessTests(unittest.TestCase):
 
         self.assertEqual(result.tool, "list_memories")
 
+    def test_hallucinated_reminder_time_requires_clarification(self):
+        response = '{"tool":"create_reminder","arguments":{"task":"study","date":"tomorrow","time":"10:00"}}'
+        result = run_with_repair("Remind me to study tomorrow", lambda messages: response)
+        self.assertEqual(result.tool, "ask_clarification")
+        self.assertIn("time", result.arguments.question)
+
+    def test_supported_explicit_reminder_time_passes(self):
+        response = '{"tool":"create_reminder","arguments":{"task":"study","date":"tomorrow","time":"10:00"}}'
+        result = run_with_repair("Remind me to study tomorrow at 10am", lambda messages: response)
+        self.assertEqual(result.tool, "create_reminder")
+
+    def test_mismatched_reminder_time_requires_clarification(self):
+        response = '{"tool":"create_reminder","arguments":{"task":"study","date":"tomorrow","time":"10:00"}}'
+        result = run_with_repair("Remind me to study tomorrow at 11am", lambda messages: response)
+        self.assertEqual(result.tool, "ask_clarification")
+
+    def test_ambiguous_hour_requires_clarification(self):
+        response = '{"tool":"create_reminder","arguments":{"task":"study","date":"tomorrow","time":"10:00"}}'
+        result = run_with_repair("Remind me to study tomorrow at 10", lambda messages: response)
+        self.assertEqual(result.tool, "ask_clarification")
+
 
 if __name__ == "__main__":
     unittest.main()

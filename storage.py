@@ -42,6 +42,16 @@ def connect():
             )
             """
         )
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS scratchpad_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                text TEXT NOT NULL,
+                done INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
         try:
             connection.execute(
                 "ALTER TABLE reminders ADD COLUMN completed INTEGER NOT NULL DEFAULT 0"
@@ -92,6 +102,30 @@ def connect():
             connection.commit()
     finally:
         connection.close()
+
+
+def add_scratchpad_item(text):
+    if not text.strip():
+        raise ValueError("Item text must not be empty")
+    with connect() as connection:
+        return connection.execute(
+            "INSERT INTO scratchpad_items (text) VALUES (?)", (text,)
+        ).lastrowid
+
+
+def get_scratchpad_items():
+    with connect() as connection:
+        return connection.execute(
+            "SELECT id, text, done FROM scratchpad_items ORDER BY id"
+        ).fetchall()
+
+
+def set_scratchpad_done(item_id, done):
+    with connect() as connection:
+        return connection.execute(
+            "UPDATE scratchpad_items SET done = ? WHERE id = ?",
+            (int(done), item_id),
+        ).rowcount == 1
 
 
 def add_reminder(task, date, time):

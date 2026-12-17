@@ -24,6 +24,12 @@ class ReminderArguments(BaseModel):
 class MemoryArguments(BaseModel):
     content: str = Field(min_length=1, max_length=1000)
 
+class ScratchpadArguments(BaseModel):
+    text: str = Field(min_length=1, max_length=120, description="Only the task or note itself, without the instruction to add it.")
+
+class ClarificationArguments(BaseModel):
+    question: str = Field(min_length=1, max_length=300)
+
 
 class ListTasksArguments(BaseModel):
     pass
@@ -39,6 +45,8 @@ class NoActionArguments(BaseModel):
 TOOL_REGISTRY = {
     "create_reminder": ReminderArguments,
     "save_memory": MemoryArguments,
+    "add_scratchpad": ScratchpadArguments,
+    "ask_clarification": ClarificationArguments,
     "list_tasks": ListTasksArguments,
     "list_memories": ListMemoriesArguments,
     "no_action": NoActionArguments,
@@ -53,6 +61,8 @@ TOOL_DESCRIPTIONS = {
         "Save a personal fact or preference. "
         "Use when the user says remember, I prefer, or don't forget that I."
     ),
+    "add_scratchpad": "Add a task or note to the scratchpad when the user asks to add it there.",
+    "ask_clarification": "Ask for missing details without changing any data.",
     "list_tasks": (
         "List saved reminders and tasks. "
         "Use when the user asks what tasks or reminders they have."
@@ -74,6 +84,14 @@ class MemoryCall(BaseModel):
     tool: Literal["save_memory"]
     arguments: MemoryArguments
 
+class ScratchpadCall(BaseModel):
+    tool: Literal["add_scratchpad"]
+    arguments: ScratchpadArguments
+
+class ClarificationCall(BaseModel):
+    tool: Literal["ask_clarification"]
+    arguments: ClarificationArguments
+
 
 class ListTasksCall(BaseModel):
     tool: Literal["list_tasks"]
@@ -94,6 +112,8 @@ ToolCall = Annotated[
     Union[
         ReminderCall,
         MemoryCall,
+        ScratchpadCall,
+        ClarificationCall,
         ListTasksCall,
         ListMemoriesCall,
         NoActionCall,

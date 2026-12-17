@@ -11,3 +11,7 @@ wheels/
 
 # Local agent state
 always_on.db
+always_on.db-*
+
+# Local screenshots and conversation attachments
+.codex-attachments/
