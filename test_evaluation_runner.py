@@ -7,11 +7,38 @@ from unittest.mock import patch
 
 import storage
 from evaluations.dataset_v2 import build_cases
-from evaluations.run import execute_case, metrics, score_arguments
+from evaluations.run import execute_case, metrics, score_arguments, traced_evaluation
 from trajectories import capture, evaluation_context, export_reviewed
+import telemetry
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
 
 class RunnerTests(unittest.TestCase):
+    def test_evaluation_trace_metadata_and_failure(self):
+        exporter = InMemorySpanExporter()
+        provider = TracerProvider()
+        provider.add_span_processor(SimpleSpanProcessor(exporter))
+        original = storage.DATABASE_PATH
+        try:
+            with tempfile.TemporaryDirectory() as directory, patch.object(
+                    telemetry, "_evaluation_tracer", provider.get_tracer("test")), patch.dict(
+                    os.environ, {"POCKET_TRACING": "1"}):
+                storage.DATABASE_PATH = Path(directory) / "eval.db"
+                case = next(c for c in build_cases() if c["category"] == "scratchpad")
+                bad = json.dumps({"tool": "no_action", "arguments": {"reason": "test"}})
+                with evaluation_context("development"):
+                    row = traced_evaluation(case, lambda _: bad, "development", "synthetic-run")
+                root = next(s for s in exporter.get_finished_spans() if s.name == "evaluation.case")
+                self.assertFalse(row["end_to_end"])
+                self.assertEqual(root.attributes["evaluation.failure_category"], "incorrect_tool")
+                self.assertFalse(root.attributes["evaluation.result.tool_accuracy"])
+                self.assertEqual(root.attributes["input.value"], case["input"])
+                self.assertIn("no_action", root.attributes["output.value"])
+                self.assertEqual(root.attributes["evaluation_dataset_version"], "2.0.0")
+        finally:
+            storage.DATABASE_PATH = original
     def test_correct_and_wrong_arguments(self):
         case = next(c for c in build_cases() if c["category"] == "scratchpad")
         good = {"tool": "add_scratchpad", "arguments": {"text": "Book a dentist appointment."}}

@@ -8,7 +8,19 @@ import json
 from contextvars import ContextVar
 
 _tracer = None
+_evaluation_tracer = None
+_evaluation_provider = None
 _run_id = ContextVar("pocket_run_id", default=None)
+_project = ContextVar("pocket_trace_project", default="Pocket")
+
+
+@contextmanager
+def evaluation_project():
+    token = _project.set("Pocket-Evaluations")
+    try:
+        yield
+    finally:
+        _project.reset(token)
 
 
 @contextmanager
@@ -25,8 +37,11 @@ def current_run_id():
 
 
 def configure():
-    global _tracer
-    if _tracer is not None or os.getenv("POCKET_TRACING", "0") != "1":
+    global _tracer, _evaluation_tracer, _evaluation_provider
+    if os.getenv("POCKET_TRACING", "0") != "1":
+        return
+    if (_project.get() == "Pocket" and _tracer is not None or
+            _project.get() == "Pocket-Evaluations" and _evaluation_tracer is not None):
         return
     try:
         from opentelemetry import trace
@@ -34,26 +49,32 @@ def configure():
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
         from opentelemetry.sdk.resources import Resource
-        provider = TracerProvider(resource=Resource.create({"openinference.project.name": "Pocket"}))
+        project = _project.get()
+        provider = TracerProvider(resource=Resource.create({"openinference.project.name": project}))
         provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(
             endpoint=os.getenv("POCKET_OTLP_ENDPOINT", "http://127.0.0.1:6006/v1/traces"),
-            headers={"x-project-name": "Pocket"},
+            headers={"x-project-name": project},
             timeout=1,
         )))
-        trace.set_tracer_provider(provider)
-        _tracer = trace.get_tracer("pocket", "0.1.0")
+        if project == "Pocket-Evaluations":
+            _evaluation_provider = provider
+            _evaluation_tracer = provider.get_tracer("pocket.evaluation", "0.1.0")
+        else:
+            trace.set_tracer_provider(provider)
+            _tracer = trace.get_tracer("pocket", "0.1.0")
     except Exception:
-        _tracer = None
+        return
 
 
 @contextmanager
 def span(name, **attributes):
     configure()
-    if _tracer is None:
+    tracer = _evaluation_tracer if _project.get() == "Pocket-Evaluations" else _tracer
+    if tracer is None:
         yield None
         return
     # Disable exception recording because exception text may contain private data.
-    with _tracer.start_as_current_span(name, record_exception=False, set_status_on_exception=False) as active:
+    with tracer.start_as_current_span(name, record_exception=False, set_status_on_exception=False) as active:
         kind = {"agent.request": "AGENT", "agent.run": "AGENT",
                 "model.inference": "LLM", "tool.execute": "TOOL"}.get(name, "CHAIN")
         active.set_attribute("openinference.span.kind", kind)
@@ -75,7 +96,7 @@ def request_id():
 
 
 def attributes(**values):
-    if _tracer is not None:
+    if _tracer is not None or _evaluation_tracer is not None:
         from opentelemetry import trace
         current = trace.get_current_span()
         for key, value in values.items():
@@ -98,6 +119,8 @@ def flush():
     if _tracer is not None:
         from opentelemetry import trace
         trace.get_tracer_provider().force_flush(timeout_millis=100)
+    if _evaluation_provider is not None:
+        _evaluation_provider.force_flush(timeout_millis=1000)
 
 
 def traced(name):

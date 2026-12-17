@@ -21,7 +21,7 @@ from datetime_utils import normalize_reminder
 from evaluations.dataset_v2 import REFERENCE_TIME, VERSION, build_cases
 from model_client import LlamaCppClient, as_generator
 from prompts import build_system_prompt
-from telemetry import flush, request_id, run_context, span
+from telemetry import flush, request_id, run_context, span, evaluation_project
 from tools import get_output_schema, validate_tool_call
 from trajectories import evaluation_context
 
@@ -176,6 +176,26 @@ def metrics(rows):
     }
 
 
+def traced_evaluation(case, generate, split, run_id):
+    from evaluations.describe_report import classify
+    with evaluation_project(), run_context(run_id), span(
+            "evaluation.case", evaluation_split=split, evaluation_case_id=case["id"],
+            evaluation_slice=case["capability"], evaluation_dataset_version=VERSION) as root:
+        if root:
+            root.set_attribute("input.value", case["input"])
+            root.set_attribute("evaluation.expected", json.dumps(case["expected"], ensure_ascii=False))
+        row = execute_case(case, generate)
+        if root:
+            root.set_attribute("output.value", json.dumps(row["actual"], ensure_ascii=False))
+            root.set_attribute("output.mime_type", "application/json")
+            root.set_attribute("evaluation.failure_category", "pass" if row["end_to_end"] else classify(row))
+            root.set_attribute("evaluation.result.tool_accuracy", row["tool_correct"])
+            root.set_attribute("evaluation.result.argument_accuracy", row["argument_correct"])
+            root.set_attribute("evaluation.result.end_to_end", row["end_to_end"])
+        row["run_id"] = run_id
+        return row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("development","heldout"), required=True)
@@ -196,22 +216,16 @@ def main():
     generator = as_generator(client, get_output_schema())
     rows = []
     original_database = storage.DATABASE_PATH
-    original_content = os.environ.pop("POCKET_SYNTHETIC_PHOENIX_CONTENT", None)
     try:
         with tempfile.TemporaryDirectory() as directory, evaluation_context(args.split):
             for index, case in enumerate(cases):
                 storage.DATABASE_PATH = Path(directory) / f"{index}.db"
                 run_id = request_id()
-                with run_context(run_id), span("evaluation.case", evaluation_split=args.split,
-                                                evaluation_case_id=case["id"], evaluation_slice=case["capability"]):
-                    row = execute_case(case, generator)
-                row["run_id"] = run_id
+                row = traced_evaluation(case, generator, args.split, run_id)
                 rows.append(row)
                 print(f"{index+1}/{len(cases)} {case['id']} {'PASS' if row['end_to_end'] else 'FAIL'}", flush=True)
     finally:
         storage.DATABASE_PATH = original_database
-        if original_content is not None:
-            os.environ["POCKET_SYNTHETIC_PHOENIX_CONTENT"] = original_content
         flush()
     schema_hash = hashlib.sha256(json.dumps(get_output_schema(), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     groups = {name: metrics([r for r in rows if r["category"] == name]) for name in sorted({r["category"] for r in rows})}
