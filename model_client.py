@@ -26,6 +26,7 @@ class LlamaCppClient:
         )).rstrip("/")
         self.model = model or os.getenv("LLAMA_MODEL", "lfm2.5-1.2b")
         self.timeout_seconds = timeout_seconds
+        self.usage_records = []
 
     def generate(self, messages: list[dict[str, str]], output_schema: dict) -> str:
         payload = {
@@ -59,6 +60,8 @@ class LlamaCppClient:
                 with urlopen(request, timeout=self.timeout_seconds) as response:
                     result = json.load(response)
                 usage = result.get("usage") or {}
+                self.usage_records.append({key: usage[key] for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                                           if isinstance(usage.get(key), int) and not isinstance(usage.get(key), bool)})
                 if inference:
                     for source, target in (("prompt_tokens", "prompt"), ("completion_tokens", "completion"), ("total_tokens", "total")):
                         count = usage.get(source)

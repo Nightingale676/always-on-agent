@@ -11,6 +11,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 _current = ContextVar("trajectory", default=None)
+_evaluation_split = ContextVar("pocket_evaluation_split", default=None)
+
+
+@contextmanager
+def evaluation_context(split):
+    token = _evaluation_split.set(split)
+    try:
+        yield
+    finally:
+        _evaluation_split.reset(token)
 SECRET = re.compile(r"(?i)(api[_ -]?key|authorization|password|token|secret)(\s*[:=]\s*)([^\s,}\"']+)")
 BEARER = re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]+=*")
 KEY = re.compile(r"\b(?:sk|hf|exa)[-_][A-Za-z0-9_-]{12,}\b")
@@ -45,7 +55,7 @@ def event(kind, **data):
 
 @contextmanager
 def capture(run_id, model, quantization, schema):
-    if os.getenv("POCKET_CAPTURE_TRAJECTORIES") != "1":
+    if os.getenv("POCKET_CAPTURE_TRAJECTORIES") != "1" or _evaluation_split.get() is not None:
         yield
         return
     from opentelemetry import trace
@@ -77,9 +87,15 @@ def capture(run_id, model, quantization, schema):
 
 
 def export_reviewed(source, reviews, destination):
+    # Existing captures may predate evaluation labels. Block exact frozen
+    # held-out prompts as well as explicitly labeled held-out records.
+    from evaluations.dataset_v2_source import HELDOUT
+    heldout_inputs = {row[4].strip().casefold() for row in HELDOUT}
     review_by_id = {r["run_id"]: r for r in reviews}
     rows = []
     for trajectory in source:
+        if trajectory.get("evaluation_split") == "heldout":
+            continue
         review = review_by_id.get(trajectory["run_id"])
         if not review or review.get("correct") is not True:
             continue
@@ -87,6 +103,10 @@ def export_reviewed(source, reviews, destination):
             continue
         attempts = [e for e in trajectory["events"] if e["type"] == "model_attempt" and "response" in e]
         if not attempts:
+            continue
+        if any(message.get("role") == "user" and isinstance(message.get("content"), str)
+               and message["content"].strip().casefold() in heldout_inputs
+               for attempt in attempts for message in attempt.get("messages", [])):
             continue
         attempt = attempts[-1]
         target = review.get("corrected_response", attempt["response"])

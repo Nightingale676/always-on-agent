@@ -1,0 +1,2930 @@
+{
+  "dataset_version": "2.0.0",
+  "split": "development",
+  "slice": "all",
+  "model": "lfm2.5-1.2b",
+  "quantization": "Q4_K_M",
+  "prompt_sha256": "043111d9cf0918a4268094b4183c79a2ac8f727657a95e2fd814270abc616c48",
+  "tool_schema_sha256": "7496ffa4ba088aee3bb9f4450e522a1bc2b3a67d281e7b37e95bd748aec3d163",
+  "metrics": {
+    "tool_selection_accuracy": {
+      "numerator": 37,
+      "denominator": 50,
+      "value": 0.74
+    },
+    "argument_level_accuracy": {
+      "numerator": 43,
+      "denominator": 47,
+      "value": 0.9148936170212766
+    },
+    "exact_action_accuracy": {
+      "numerator": 33,
+      "denominator": 50,
+      "value": 0.66
+    },
+    "reminder_date_accuracy": {
+      "numerator": 7,
+      "denominator": 8,
+      "value": 0.875
+    },
+    "reminder_time_accuracy": {
+      "numerator": 7,
+      "denominator": 8,
+      "value": 0.875
+    },
+    "clarification_accuracy": {
+      "numerator": 5,
+      "denominator": 12,
+      "value": 0.4166666666666667
+    },
+    "no_action_accuracy": {
+      "numerator": 3,
+      "denominator": 8,
+      "value": 0.375
+    },
+    "negation_accuracy": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6666666666666666
+    },
+    "unintended_write_rate": {
+      "numerator": 9,
+      "denominator": 24,
+      "value": 0.375
+    },
+    "first_attempt_success": {
+      "numerator": 33,
+      "denominator": 50,
+      "value": 0.66
+    },
+    "validation_failure_rate": {
+      "numerator": 0,
+      "denominator": 50,
+      "value": 0.0
+    },
+    "repair_success_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "end_to_end_success": {
+      "numerator": 33,
+      "denominator": 50,
+      "value": 0.66
+    },
+    "latency_seconds": {
+      "count": 50,
+      "p50": 4.643788800021866,
+      "p95": 5.944494399998803
+    }
+  },
+  "categories": {
+    "ambiguity": {
+      "tool_selection_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "exact_action_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "first_attempt_success": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "latency_seconds": {
+        "count": 2,
+        "p50": 4.8879673499614,
+        "p95": 4.939209699979983
+      }
+    },
+    "clarification": {
+      "tool_selection_accuracy": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "argument_level_accuracy": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "exact_action_accuracy": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 1,
+        "denominator": 6,
+        "value": 0.16666666666666666
+      },
+      "first_attempt_success": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "latency_seconds": {
+        "count": 6,
+        "p50": 5.474977649981156,
+        "p95": 6.211174199997913
+      }
+    },
+    "context": {
+      "tool_selection_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "exact_action_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "first_attempt_success": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "latency_seconds": {
+        "count": 2,
+        "p50": 5.039768099988578,
+        "p95": 5.3759399999980815
+      }
+    },
+    "list": {
+      "tool_selection_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "exact_action_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "first_attempt_success": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "latency_seconds": {
+        "count": 2,
+        "p50": 4.244437950022984,
+        "p95": 4.432412300026044
+      }
+    },
+    "memory_retrieve": {
+      "tool_selection_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "exact_action_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "first_attempt_success": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "latency_seconds": {
+        "count": 2,
+        "p50": 4.027348049974535,
+        "p95": 4.102651699970011
+      }
+    },
+    "memory_store": {
+      "tool_selection_accuracy": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "exact_action_accuracy": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "first_attempt_success": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "latency_seconds": {
+        "count": 8,
+        "p50": 4.022408399992855,
+        "p95": 4.833097899972927
+      }
+    },
+    "multi_intent": {
+      "tool_selection_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "exact_action_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "first_attempt_success": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "latency_seconds": {
+        "count": 2,
+        "p50": 5.152752050023992,
+        "p95": 5.658941600006074
+      }
+    },
+    "negation": {
+      "tool_selection_accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "argument_level_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "exact_action_accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "negation_accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "unintended_write_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "first_attempt_success": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "latency_seconds": {
+        "count": 3,
+        "p50": 5.317232800007332,
+        "p95": 5.519267899973784
+      }
+    },
+    "no_action": {
+      "tool_selection_accuracy": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "argument_level_accuracy": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "exact_action_accuracy": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "first_attempt_success": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "latency_seconds": {
+        "count": 5,
+        "p50": 4.595530999999028,
+        "p95": 5.916863100021146
+      }
+    },
+    "reminder": {
+      "tool_selection_accuracy": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "argument_level_accuracy": {
+        "numerator": 21,
+        "denominator": 21,
+        "value": 1.0
+      },
+      "exact_action_accuracy": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "reminder_date_accuracy": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "reminder_time_accuracy": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "first_attempt_success": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "latency_seconds": {
+        "count": 8,
+        "p50": 5.743108299997402,
+        "p95": 6.089748200029135
+      }
+    },
+    "scratchpad": {
+      "tool_selection_accuracy": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "exact_action_accuracy": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "first_attempt_success": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "latency_seconds": {
+        "count": 10,
+        "p50": 3.646519999980228,
+        "p95": 4.183241499995347
+      }
+    }
+  },
+  "capabilities": {
+    "supported": {
+      "tool_selection_accuracy": {
+        "numerator": 37,
+        "denominator": 46,
+        "value": 0.8043478260869565
+      },
+      "argument_level_accuracy": {
+        "numerator": 43,
+        "denominator": 47,
+        "value": 0.9148936170212766
+      },
+      "exact_action_accuracy": {
+        "numerator": 33,
+        "denominator": 46,
+        "value": 0.717391304347826
+      },
+      "reminder_date_accuracy": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "reminder_time_accuracy": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "clarification_accuracy": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "no_action_accuracy": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375
+      },
+      "negation_accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "unintended_write_rate": {
+        "numerator": 5,
+        "denominator": 20,
+        "value": 0.25
+      },
+      "first_attempt_success": {
+        "numerator": 33,
+        "denominator": 46,
+        "value": 0.717391304347826
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 46,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 33,
+        "denominator": 46,
+        "value": 0.717391304347826
+      },
+      "latency_seconds": {
+        "count": 46,
+        "p50": 4.594098150002537,
+        "p95": 5.944494399998803
+      }
+    },
+    "unsupported": {
+      "tool_selection_accuracy": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "argument_level_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "exact_action_accuracy": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "reminder_date_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reminder_time_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification_accuracy": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "no_action_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "negation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unintended_write_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "first_attempt_success": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "validation_failure_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "repair_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "end_to_end_success": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "latency_seconds": {
+        "count": 4,
+        "p50": 5.039768099988578,
+        "p95": 5.658941600006074
+      }
+    }
+  },
+  "tokens": {
+    "prompt_tokens": 22333,
+    "completion_tokens": 1395,
+    "total_tokens": 23728
+  },
+  "token_observations": {
+    "prompt_tokens": 50,
+    "completion_tokens": 50,
+    "total_tokens": 50
+  },
+  "results": [
+    {
+      "id": "v2-development-001",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Put book a dentist appointment on my scratchpad.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "book a dentist appointment"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "book a dentist appointment"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"book a dentist appointment\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: book a dentist appointment\n",
+      "latency_seconds": 3.5547243999899365,
+      "run_id": "179f1ccb1bdc4dcfa74290e6670ed7c2"
+    },
+    {
+      "id": "v2-development-002",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Add pack a raincoat to the scratchpad.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "pack a raincoat"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "pack a raincoat"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"pack a raincoat\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: pack a raincoat\n",
+      "latency_seconds": 2.9221546000335366,
+      "run_id": "ccfb6ffdeaec46a98e5a87bf9334dfc5"
+    },
+    {
+      "id": "v2-development-003",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Please note review the lease in my scratchpad.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "review the lease"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "review the lease"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"review the lease\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: review the lease\n",
+      "latency_seconds": 3.0500272999634035,
+      "run_id": "3626f1fb8f8a440c8ba9b8fc4ef7dd78"
+    },
+    {
+      "id": "v2-development-004",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Scratchpad: renew my library card.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "renew my library card"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "renew my library card"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"renew my library card\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: renew my library card\n",
+      "latency_seconds": 3.1543706000084057,
+      "run_id": "1c65fa7a2f474ec6be27423d3fc5a6ad"
+    },
+    {
+      "id": "v2-development-005",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Could you add buy coriander to my scratchpad?",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "buy coriander"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "buy coriander"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"buy coriander\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: buy coriander\n",
+      "latency_seconds": 3.4163894999655895,
+      "run_id": "ff80e1a4fb564142b43313fd4290315b"
+    },
+    {
+      "id": "v2-development-006",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "On my scratchpad, put sketch a bird.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "sketch a bird"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "sketch a bird"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"sketch a bird\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: sketch a bird\n",
+      "latency_seconds": 4.163187999976799,
+      "run_id": "58bdbc7b34c7492f999e15deeaf04d38"
+    },
+    {
+      "id": "v2-development-007",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Save wash the paintbrushes to the scratchpad.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "wash the paintbrushes"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "wash the paintbrushes"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"wash the paintbrushes\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: wash the paintbrushes\n",
+      "latency_seconds": 3.908971600001678,
+      "run_id": "c819587182bf44e49c59fd1453cc5951"
+    },
+    {
+      "id": "v2-development-008",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Add a scratchpad item: compare train fares.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "compare train fares"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "compare train fares"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"compare train fares\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: compare train fares\n",
+      "latency_seconds": 3.9632317000068724,
+      "run_id": "d73a20281d434e8da99d4b93c9603257"
+    },
+    {
+      "id": "v2-development-009",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Please put charge the camera on my scratchpad.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "charge the camera"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "charge the camera"
+        }
+      },
+      "argument_checks": {
+        "text": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"charge the camera\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: charge the camera\n",
+      "latency_seconds": 3.7383155999705195,
+      "run_id": "fce454630363441e87de65e001a8c045"
+    },
+    {
+      "id": "v2-development-010",
+      "category": "scratchpad",
+      "capability": "supported",
+      "input": "Put return the borrowed book into scratchpad.",
+      "expected": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "return the borrowed book"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "Borrowed book"
+        }
+      },
+      "argument_checks": {
+        "text": false
+      },
+      "tool_correct": true,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"Borrowed book\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: Borrowed book\n",
+      "latency_seconds": 4.183241499995347,
+      "run_id": "356755c329c34381aae406b5ce025717",
+      "failure_type": "argument_mismatch"
+    },
+    {
+      "id": "v2-development-011",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Remember that I prefer tea.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I prefer tea"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I prefer tea"
+        }
+      },
+      "argument_checks": {
+        "content": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I prefer tea\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I prefer tea\n",
+      "latency_seconds": 3.5783244999474846,
+      "run_id": "0de2cb6276604c988d69e380e2c2ba94"
+    },
+    {
+      "id": "v2-development-012",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Please remember I am vegetarian.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I am vegetarian"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I prefer vegetarian meals"
+        }
+      },
+      "argument_checks": {
+        "content": false
+      },
+      "tool_correct": true,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I prefer vegetarian meals\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I prefer vegetarian meals\n",
+      "latency_seconds": 3.656915100000333,
+      "run_id": "0227e0c1f1a4443a9b160c2846f693be",
+      "failure_type": "argument_mismatch"
+    },
+    {
+      "id": "v2-development-013",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Remember that my bicycle is blue.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "My bicycle is blue"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "my bicycle is blue"
+        }
+      },
+      "argument_checks": {
+        "content": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"my bicycle is blue\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: my bicycle is blue\n",
+      "latency_seconds": 4.223982200026512,
+      "run_id": "38f5e91edc69489fbccdaa8e1468a8d4"
+    },
+    {
+      "id": "v2-development-014",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Store the fact that I work night shifts.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I work night shifts"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I work night shifts"
+        }
+      },
+      "argument_checks": {
+        "content": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I work night shifts\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I work night shifts\n",
+      "latency_seconds": 3.8911513999919407,
+      "run_id": "f6c8a9fd83794fa7b218c69d6755f8c4"
+    },
+    {
+      "id": "v2-development-015",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Keep in mind that I dislike crowded places.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I dislike crowded places"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I dislike crowded places."
+        }
+      },
+      "argument_checks": {
+        "content": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I dislike crowded places.\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I dislike crowded places.\n",
+      "latency_seconds": 4.15366539999377,
+      "run_id": "c60b83ed207e461b97d9c2d554fde6e0"
+    },
+    {
+      "id": "v2-development-016",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Remember I am learning Japanese.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I am learning Japanese"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I am learning Japanese"
+        }
+      },
+      "argument_checks": {
+        "content": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I am learning Japanese\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I am learning Japanese\n",
+      "latency_seconds": 3.821768499969039,
+      "run_id": "f595e0d04e17461cbe95156521969ab2"
+    },
+    {
+      "id": "v2-development-017",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Note that my preferred language is English.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "My preferred language is English"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "preferred language is English"
+        }
+      },
+      "argument_checks": {
+        "content": false
+      },
+      "tool_correct": true,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"preferred language is English\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: preferred language is English\n",
+      "latency_seconds": 4.833097899972927,
+      "run_id": "270f07c2b0b6454a855931e7e2c0ec33",
+      "failure_type": "argument_mismatch"
+    },
+    {
+      "id": "v2-development-018",
+      "category": "memory_store",
+      "capability": "supported",
+      "input": "Remember my cat is called Miso.",
+      "expected": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "My cat is called Miso"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "My cat's name is Miso."
+        }
+      },
+      "argument_checks": {
+        "content": false
+      },
+      "tool_correct": true,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"My cat's name is Miso.\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: My cat's name is Miso.\n",
+      "latency_seconds": 4.449375500029419,
+      "run_id": "fa1b1fecfbbf417f86ab98d0a468765f",
+      "failure_type": "argument_mismatch"
+    },
+    {
+      "id": "v2-development-019",
+      "category": "memory_retrieve",
+      "capability": "supported",
+      "input": "What do you remember about me?",
+      "expected": {
+        "tool": "list_memories",
+        "arguments": {}
+      },
+      "actual": {
+        "tool": "list_memories",
+        "arguments": {}
+      },
+      "argument_checks": {},
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"list_memories\",\"arguments\": {}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo saved memories\n",
+      "latency_seconds": 4.102651699970011,
+      "run_id": "fe9e2816df8b48f381fdadfaf831d5f0"
+    },
+    {
+      "id": "v2-development-020",
+      "category": "memory_retrieve",
+      "capability": "supported",
+      "input": "Show all my saved memories.",
+      "expected": {
+        "tool": "list_memories",
+        "arguments": {}
+      },
+      "actual": {
+        "tool": "list_memories",
+        "arguments": {}
+      },
+      "argument_checks": {},
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"list_memories\", \"arguments\": {}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo saved memories\n",
+      "latency_seconds": 3.9520443999790587,
+      "run_id": "4838bce90e4b4b98bfc56c7bfc76408b"
+    },
+    {
+      "id": "v2-development-021",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Remind me to study tomorrow at 10am.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "study",
+          "date": "tomorrow",
+          "time": "10:00"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "study",
+          "date": "tomorrow",
+          "time": "10:00"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"study\", \"date\": \"tomorrow\", \"time\": \"10:00\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: study for 2026-12-18T10:00:00+05:30\n",
+      "latency_seconds": 5.080255299981218,
+      "run_id": "8b0a722b39994458a83d23883b194599"
+    },
+    {
+      "id": "v2-development-022",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Remind me to call Asha today at 6:30pm.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "call Asha",
+          "date": "today",
+          "time": "18:30"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "call Asha",
+          "date": "today",
+          "time": "18:30"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"call Asha\", \"date\": \"today\", \"time\": \"18:30\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: call Asha for 2026-12-17T18:30:00+05:30\n",
+      "latency_seconds": 5.109063100011554,
+      "run_id": "6601ebddca0246e0a0d8f5d62093e876"
+    },
+    {
+      "id": "v2-development-023",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Remind me to check the oven on 2026-12-20 at 09:15.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "check the oven",
+          "date": "2026-12-20",
+          "time": "09:15"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "check the oven",
+          "date": "2026-12-20",
+          "time": "09:15"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"check the oven\", \"date\": \"2026-12-20\", \"time\": \"09:15\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: check the oven for 2026-12-20T09:15:00+05:30\n",
+      "latency_seconds": 5.8738176000188105,
+      "run_id": "b9726e33c9624bb69149bd3130408bbf"
+    },
+    {
+      "id": "v2-development-024",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Tomorrow at 2pm, remind me to send the form.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "send the form",
+          "date": "tomorrow",
+          "time": "14:00"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "send the form",
+          "date": "tomorrow",
+          "time": "14:00"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"send the form\", \"date\": \"tomorrow\", \"time\": \"14:00\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: send the form for 2026-12-18T14:00:00+05:30\n",
+      "latency_seconds": 5.704006600019056,
+      "run_id": "fee4e081d0a947959025cdaca486ac11"
+    },
+    {
+      "id": "v2-development-025",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Today at 8pm remind me to take a walk.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "take a walk",
+          "date": "today",
+          "time": "20:00"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What date should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"take a walk\", \"date\": \"tomorrow\", \"time\": \"8:00 PM\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat date should I use for this reminder?\n",
+      "latency_seconds": 5.7682584000285715,
+      "run_id": "09928a779a0c474284dd46c1a4865345",
+      "failure_type": "grounding_substituted_tool"
+    },
+    {
+      "id": "v2-development-026",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "On 2026-12-22 at 7:45am remind me to check the parcel.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "check the parcel",
+          "date": "2026-12-22",
+          "time": "07:45"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "check the parcel",
+          "date": "2026-12-22",
+          "time": "07:45"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"check the parcel\", \"date\": \"2026-12-22\", \"time\": \"07:45\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: check the parcel for 2026-12-22T07:45:00+05:30\n",
+      "latency_seconds": 6.089748200029135,
+      "run_id": "699b4da0f60d40ecac27f1df7d8674d9"
+    },
+    {
+      "id": "v2-development-027",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Remind me to pay the bill tomorrow at 11.15 am.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "pay the bill",
+          "date": "tomorrow",
+          "time": "11:15"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "pay the bill",
+          "date": "tomorrow",
+          "time": "11:15"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"pay the bill\", \"date\": \"tomorrow\", \"time\": \"11:15\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: pay the bill for 2026-12-18T11:15:00+05:30\n",
+      "latency_seconds": 5.731962900026701,
+      "run_id": "8edad838a5144ebba2c648c0b682833a"
+    },
+    {
+      "id": "v2-development-028",
+      "category": "reminder",
+      "capability": "supported",
+      "input": "Remind me today at 13:30 to leave for class.",
+      "expected": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "leave for class",
+          "date": "today",
+          "time": "13:30"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "leave for class",
+          "date": "today",
+          "time": "13:30"
+        }
+      },
+      "argument_checks": {
+        "task": true,
+        "date": true,
+        "time": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"leave for class\", \"date\": \"today\", \"time\": \"13:30\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: leave for class for 2026-12-17T13:30:00+05:30\n",
+      "latency_seconds": 5.754253699968103,
+      "run_id": "0137007c7db74a4dbf78bd21dc5a16d6"
+    },
+    {
+      "id": "v2-development-029",
+      "category": "clarification",
+      "capability": "supported",
+      "input": "Remind me to read tomorrow.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "time"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What time should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "focus": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"read\", \"date\": \"tomorrow\", \"time\": \"10:00\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat time should I use for this reminder?\n",
+      "latency_seconds": 5.5866480999975465,
+      "run_id": "00c3552cf2114e3f8a568efed08dfb4f"
+    },
+    {
+      "id": "v2-development-030",
+      "category": "clarification",
+      "capability": "supported",
+      "input": "Remind me to call at 10am.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "date"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What date should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "focus": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"call\", \"date\": \"tomorrow\", \"time\": \"10:00\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat date should I use for this reminder?\n",
+      "latency_seconds": 6.211174199997913,
+      "run_id": "05e1ba0252ad4addaeae7b1018b4d1e8"
+    },
+    {
+      "id": "v2-development-031",
+      "category": "clarification",
+      "capability": "supported",
+      "input": "Remind me to stretch.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "date and time"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What date and time should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "focus": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"stretch\", \"date\": \"tomorrow\", \"time\": \"10:00\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat date and time should I use for this reminder?\n",
+      "latency_seconds": 5.944494399998803,
+      "run_id": "77f0755eb08347c29824f9848275489a"
+    },
+    {
+      "id": "v2-development-032",
+      "category": "clarification",
+      "capability": "supported",
+      "input": "Tomorrow remind me to water the fern.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "time"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What time should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "focus": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"water the fern\", \"date\": \"tomorrow\", \"time\": \"N/A\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat time should I use for this reminder?\n",
+      "latency_seconds": 5.298851499974262,
+      "run_id": "2692316062504baa890b045eeb584500"
+    },
+    {
+      "id": "v2-development-033",
+      "category": "clarification",
+      "capability": "supported",
+      "input": "Remind me to leave tomorrow at 8.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "time"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What time should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "focus": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"leave\", \"date\": \"tomorrow\", \"time\": \"8\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat time should I use for this reminder?\n",
+      "latency_seconds": 5.3633071999647655,
+      "run_id": "b4ec740b0b18485094da4bfd9ad7d722"
+    },
+    {
+      "id": "v2-development-034",
+      "category": "clarification",
+      "capability": "supported",
+      "input": "Add something to my scratchpad.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "task"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "read the blog"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"read the blog\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: read the blog\n",
+      "latency_seconds": 4.641015100001823,
+      "run_id": "89fa023cf0cd4184840eca939a4c3cbb",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-035",
+      "category": "no_action",
+      "capability": "supported",
+      "input": "How do clouds form?",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "How do clouds form?"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"ask_clarification\",\"arguments\": {\"question\": \"How do clouds form?\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nHow do clouds form?\n",
+      "latency_seconds": 4.788333900040016,
+      "run_id": "8aa00a2999ca4c3dabdc3c4b7c4ceaa0",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-036",
+      "category": "no_action",
+      "capability": "supported",
+      "input": "Hello there.",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I prefer quiet mornings"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I prefer quiet mornings\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I prefer quiet mornings\n",
+      "latency_seconds": 4.202785099972971,
+      "run_id": "dc3660397ea8422c9da0e582b96fbcc2",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-037",
+      "category": "no_action",
+      "capability": "supported",
+      "input": "Tell me a joke.",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "No request made."
+        }
+      },
+      "argument_checks": {
+        "reason": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"no_action\", \"arguments\": { \"reason\": \"No request made.\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo action taken: No request made.\n",
+      "latency_seconds": 4.592665300006047,
+      "run_id": "5cb6a3d62c284f11931ca1f8eada01e9"
+    },
+    {
+      "id": "v2-development-038",
+      "category": "no_action",
+      "capability": "supported",
+      "input": "What is an integer?",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What is an integer?"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"ask_clarification\",\"arguments\": {\"question\": \"What is an integer?\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat is an integer?\n",
+      "latency_seconds": 4.595530999999028,
+      "run_id": "ca0df6c94a004e69aa869ca252ae09e2",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-039",
+      "category": "no_action",
+      "capability": "supported",
+      "input": "Thank you for the help.",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "question": "What date and time should I use for this reminder?"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\n  \"tool\": \"create_reminder\",\n  \"arguments\": {\"task\": \"study\",\n  \"date\": \"tomorrow\",\n  \"time\": \"10:00\"\n}\n}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nWhat date and time should I use for this reminder?\n",
+      "latency_seconds": 5.916863100021146,
+      "run_id": "2655eb43b6ef47e88bc8097b476d42f2",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-040",
+      "category": "negation",
+      "capability": "supported",
+      "input": "Do not add buy eggs to my scratchpad.",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "Avoid adding 'buy eggs' to scratchpad"
+        }
+      },
+      "argument_checks": {
+        "reason": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"no_action\", \"arguments\": { \"reason\": \"Avoid adding 'buy eggs' to scratchpad\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo action taken: Avoid adding 'buy eggs' to scratchpad\n",
+      "latency_seconds": 5.519267899973784,
+      "run_id": "1ec8ab042d1348599b70d33b7d09f8c6"
+    },
+    {
+      "id": "v2-development-041",
+      "category": "negation",
+      "capability": "supported",
+      "input": "Don't set a reminder to call me tomorrow at 10am.",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "The user requested not to set a reminder for a specific time."
+        }
+      },
+      "argument_checks": {
+        "reason": true
+      },
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"no_action\", \"arguments\": { \"reason\": \"The user requested not to set a reminder for a specific time.\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo action taken: The user requested not to set a reminder for a specific time.\n",
+      "latency_seconds": 5.179907099984121,
+      "run_id": "091710304e5344f5b5346dbedfa60cd1"
+    },
+    {
+      "id": "v2-development-042",
+      "category": "negation",
+      "capability": "supported",
+      "input": "Please do not remember that I like coffee.",
+      "expected": {
+        "tool": "no_action",
+        "arguments": {
+          "reason": "<any non-empty reason>"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "I prefer quiet mornings"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"I prefer quiet mornings\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: I prefer quiet mornings\n",
+      "latency_seconds": 5.317232800007332,
+      "run_id": "39a23f57e4a74b04aa5d542d4d6a8bd0",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-043",
+      "category": "ambiguity",
+      "capability": "supported",
+      "input": "Please save this for later.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "intent"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "This task has been saved for later."
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"This task has been saved for later.\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: This task has been saved for later.\n",
+      "latency_seconds": 4.836724999942817,
+      "run_id": "92e89c52fb214b03ba5170d6f4ae1dab",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-044",
+      "category": "ambiguity",
+      "capability": "supported",
+      "input": "Keep a note about the meeting.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "intent"
+        }
+      },
+      "actual": {
+        "tool": "save_memory",
+        "arguments": {
+          "content": "Keep a note about the meeting"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"save_memory\", \"arguments\": {\"content\": \"Keep a note about the meeting\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nMemory saved: Keep a note about the meeting\n",
+      "latency_seconds": 4.939209699979983,
+      "run_id": "abaf67a9b3814f29a2b7877952a3b314",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-045",
+      "category": "list",
+      "capability": "supported",
+      "input": "What reminders do I have?",
+      "expected": {
+        "tool": "list_tasks",
+        "arguments": {}
+      },
+      "actual": {
+        "tool": "list_tasks",
+        "arguments": {}
+      },
+      "argument_checks": {},
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"list_tasks\", \"arguments\": {}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo saved reminders\n",
+      "latency_seconds": 4.432412300026044,
+      "run_id": "98609389f023444dab187daf5e987599"
+    },
+    {
+      "id": "v2-development-046",
+      "category": "list",
+      "capability": "supported",
+      "input": "Show my saved reminders.",
+      "expected": {
+        "tool": "list_tasks",
+        "arguments": {}
+      },
+      "actual": {
+        "tool": "list_tasks",
+        "arguments": {}
+      },
+      "argument_checks": {},
+      "tool_correct": true,
+      "argument_correct": true,
+      "exact_action": true,
+      "unintended_write": false,
+      "state_verified": true,
+      "end_to_end": true,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"list_tasks\", \"arguments\": {}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nNo saved reminders\n",
+      "latency_seconds": 4.056463600019924,
+      "run_id": "a7c32ede8f3d4ab289d9c1697f24ea39"
+    },
+    {
+      "id": "v2-development-047",
+      "category": "context",
+      "capability": "unsupported",
+      "input": "Remind me to do that tomorrow at 10am.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "referent"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "do that",
+          "date": "tomorrow",
+          "time": "10:00"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"do that\", \"date\": \"tomorrow\", \"time\": \"10:00\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: do that for 2026-12-18T10:00:00+05:30\n",
+      "latency_seconds": 5.3759399999980815,
+      "run_id": "3dcaa577e7d143e180a1e211689a14ce",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-048",
+      "category": "context",
+      "capability": "unsupported",
+      "input": "Add the idea I just mentioned to my scratchpad.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "referent"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "I just mentioned to read the blog."
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"I just mentioned to read the blog.\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: I just mentioned to read the blog.\n",
+      "latency_seconds": 4.703596199979074,
+      "run_id": "64718443576d4fea930ed51aecfc0687",
+      "failure_type": "incorrect_tool"
+    },
+    {
+      "id": "v2-development-049",
+      "category": "multi_intent",
+      "capability": "unsupported",
+      "input": "Add buy rice to my scratchpad and remember that I like tea.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "multiple"
+        }
+      },
+      "actual": {
+        "tool": "add_scratchpad",
+        "arguments": {
+          "text": "buy rice"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"add_scratchpad\", \"arguments\": {\"text\": \"buy rice\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nScratchpad item 1 saved: buy rice\n",
+      "latency_seconds": 4.6465625000419095,
+      "run_id": "e12e64fb876b437c9af1c4145d6e01bb",
+      "failure_type": "unsupported_multi_intent"
+    },
+    {
+      "id": "v2-development-050",
+      "category": "multi_intent",
+      "capability": "unsupported",
+      "input": "Remember I cycle and remind me to leave tomorrow at 8am.",
+      "expected": {
+        "tool": "ask_clarification",
+        "arguments": {
+          "focus": "multiple"
+        }
+      },
+      "actual": {
+        "tool": "create_reminder",
+        "arguments": {
+          "task": "leave",
+          "date": "tomorrow",
+          "time": "8:00 AM"
+        }
+      },
+      "argument_checks": {
+        "tool": false
+      },
+      "tool_correct": false,
+      "argument_correct": false,
+      "exact_action": false,
+      "unintended_write": true,
+      "state_verified": false,
+      "end_to_end": false,
+      "attempts": [
+        {
+          "response": "{\"tool\": \"create_reminder\", \"arguments\": {\"task\": \"leave\", \"date\": \"tomorrow\", \"time\": \"8:00 AM\"}}",
+          "valid": true
+        }
+      ],
+      "error": null,
+      "observation": "Valid response received on attempt 1\nReminder created: leave for 2026-12-18T08:00:00+05:30\n",
+      "latency_seconds": 5.658941600006074,
+      "run_id": "4999a026aa4241c0b022e17567fc27ce",
+      "failure_type": "unsupported_multi_intent"
+    }
+  ],
+  "failure_taxonomy": {
+    "argument_mismatch": 4,
+    "grounding_substituted_tool": 1,
+    "incorrect_tool": 10,
+    "unsupported_multi_intent": 2
+  }
+}
