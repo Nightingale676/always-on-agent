@@ -1,6 +1,7 @@
 """Sync a bounded scratchpad snapshot with Pocket over Bluetooth."""
 import argparse
 import asyncio
+from telemetry import traced, span, attributes
 from storage import add_scratchpad_item, get_scratchpad_items, set_scratchpad_done
 
 WRITE_UUID = "cc4e0002-8c19-4c70-a82a-f5201117a902"
@@ -31,14 +32,23 @@ def signature(items):
     return tuple((item["id"], item["text"], item["done"]) for item in items)
 
 
+@traced("ble.snapshot")
 async def send_snapshot(client, messages, queue, pending_actions):
+    attributes(**{"ble.frame_count": len(messages)})
     for message in messages:
+        if message.startswith(b"I:"):
+            item_id = int(message.split(b":", 2)[1])
+            with span("ble.snapshot_item", item_id=item_id):
+                pass
         await client.write_gatt_char(WRITE_UUID, message, response=True)
         while True:
             reply = await asyncio.wait_for(queue.get(), timeout=5)
             if reply == b"K":
+                with span("ble.ack"):
+                    pass
                 break
             if reply == b"N":
+                attributes(**{"ble.acknowledgement": "rejected"})
                 raise ValueError("Pocket rejected the snapshot")
             if reply.startswith(b"S:") or reply == b"R":
                 pending_actions.append(reply)
@@ -67,6 +77,8 @@ async def run_bridge():
                     print("Notification queue full; reconnect to resync.")
 
             async with BleakClient(device) as client:
+                with span("ble.connected"):
+                    pass
                 await client.start_notify(NOTIFY_UUID, on_notification)
                 items = get_scratchpad_items()
                 await send_snapshot(client, snapshot_messages(items), queue, pending_actions)
@@ -94,14 +106,18 @@ async def run_bridge():
                         if len(parts) != 3 or parts[0] != "S" or not parts[1].isdigit() or parts[2] not in ("0", "1"):
                             continue
                         item_id = int(parts[1])
-                        if set_scratchpad_done(item_id, parts[2] == "1"):
-                            await client.write_gatt_char(
-                                WRITE_UUID, f"A:{item_id}:{parts[2]}".encode("ascii"), response=True
-                            )
-                            print(f"Item {item_id} saved:", "done" if parts[2] == "1" else "not done")
+                        with span("ble.item_update", item_id=item_id):
+                            if set_scratchpad_done(item_id, parts[2] == "1"):
+                                await client.write_gatt_char(
+                                    WRITE_UUID, f"A:{item_id}:{parts[2]}".encode("ascii"), response=True
+                                )
+                                attributes(**{"ble.acknowledgement": "sent"})
+                                print(f"Item {item_id} saved:", "done" if parts[2] == "1" else "not done")
                     except UnicodeDecodeError:
                         continue
         except (BleakError, OSError, TimeoutError) as exc:
+            with span("ble.disconnected", error_type=type(exc).__name__):
+                pass
             print(f"Connection lost: {exc}")
         except ValueError as exc:
             print(f"Cannot sync: {exc}")

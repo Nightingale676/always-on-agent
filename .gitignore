@@ -15,3 +15,8 @@ always_on.db-*
 
 # Local screenshots and conversation attachments
 .codex-attachments/
+.phoenix/
+.pocket-trajectories/
+.pocket-trajectories-verify.db*
+evaluation-report.json
+evaluation-report.md

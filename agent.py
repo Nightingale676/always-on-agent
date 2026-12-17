@@ -1,13 +1,16 @@
 import json
 import re
+import hashlib
 from collections.abc import Callable
 from typing import Any
 
 from pydantic import ValidationError
 
 from prompts import build_system_prompt
-from tools import validate_tool_call
+from tools import validate_tool_call, get_output_schema
 from datetime_utils import _parse_time
+from telemetry import span, traced, attributes, request_id, current_run_id
+from trajectories import event
 
 
 def ground_reminder_in_request(user_message, call):
@@ -58,16 +61,21 @@ def parse_model_response(response: Any) -> dict:
     return parsed
 
 
+@traced("agent.run")
 def run_with_repair(
     user_message: str,
     generate_response: Callable,
     max_attempts: int = 3,
 ):
     """Generate a tool call and retry when the response fails validation."""
+    system_prompt = build_system_prompt()
+    schema = json.dumps(get_output_schema(), sort_keys=True, separators=(",", ":"))
+    attributes(run_id=current_run_id() or request_id(), prompt_sha256=hashlib.sha256(system_prompt.encode()).hexdigest(),
+               tool_schema_sha256=hashlib.sha256(schema.encode()).hexdigest())
     messages = [
         {
             "role": "system",
-            "content": build_system_prompt(),
+            "content": system_prompt,
         },
         {
             "role": "user",
@@ -76,14 +84,25 @@ def run_with_repair(
     ]
 
     for attempt in range(1, max_attempts + 1):
-        response = generate_response(messages)
-
+        event("model_attempt_started", attempt=attempt, messages=messages)
         try:
-            parsed_response = parse_model_response(response)
-            validated_call = ground_reminder_in_request(user_message, validate_tool_call(parsed_response))
+            with span("agent.attempt", attempt=attempt):
+                response = generate_response(messages)
+                event("model_attempt", attempt=attempt, messages=messages, response=response)
+                with span("agent.validation", attempt=attempt) as validation:
+                    parsed_response = parse_model_response(response)
+                    proposed = validate_tool_call(parsed_response)
+                    validated_call = ground_reminder_in_request(user_message, proposed)
+                    event("validation", attempt=attempt, proposed=proposed.model_dump(), accepted=validated_call.model_dump())
+                    if validation:
+                        validation.set_attribute("tool.selected", validated_call.tool)
+                        validation.set_attribute("validation.grounded", proposed.tool == validated_call.tool)
+                        validation.set_attribute("repair.success", attempt > 1)
+            attributes(**{"tool.selected": validated_call.tool, "attempt.count": attempt})
             print(f"Valid response received on attempt {attempt}")
             return validated_call
         except (ValidationError, ValueError, TypeError, KeyError) as error:
+            event("validation_error", attempt=attempt, error_type=type(error).__name__, message=str(error))
             print(f"Attempt {attempt} failed validation")
 
             if attempt == max_attempts:

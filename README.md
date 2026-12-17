@@ -1,5 +1,21 @@
 # Pocket — a local-first personal companion
 
+## Phase 1 work in progress
+
+### Local training trajectories
+
+Trajectory recording is off by default. Set `$env:POCKET_CAPTURE_TRAJECTORIES='1'` before starting `live_main.py` to write content-bearing JSONL to `.pocket-trajectories/trajectories.jsonl`. Set `POCKET_TRAJECTORY_DIR` to choose a local directory and keep it outside version control. Raw records include model-visible messages and can contain personal data. Common credential patterns are redacted, but automatic redaction cannot recognize every secret. Review files before sharing and do not put credentials into prompts.
+
+For explicitly synthetic development runs, `POCKET_SYNTHETIC_PHOENIX_CONTENT=1` additionally sends captured event content to Phoenix when tracing and trajectory capture are both enabled. Leave this unset for private requests. The trajectory's `trace_id` is null when tracing is disabled.
+
+Create a separate review JSONL file containing entries such as `{"run_id":"...","correct":true}`. A corrected response can be supplied as `corrected_response`. Then run `.\.venv\Scripts\python.exe trajectories.py .pocket-trajectories/trajectories.jsonl reviews.jsonl approved/train.jsonl`. Only explicitly approved examples are exported. Failed runs require a corrected response. Review every example and output location before use. The output uses TRL's conversational prompt-completion format with the original JSON response and schema retained as metadata; compatibility with a particular model's chat template is not yet validated.
+
+Install dependencies with `uv sync`. Start the local Phoenix server with `.\.venv\Scripts\phoenix.exe serve`, then open `http://127.0.0.1:6006` and select the **Pocket** project. Set `$env:POCKET_TRACING='1'` in each PowerShell process before launching Pocket to enable telemetry. Phoenix uses its configured working directory for local persistence. The default tracing endpoint is `http://127.0.0.1:6006/v1/traces`, configurable via `POCKET_OTLP_ENDPOINT`. Tracing is disabled by default and records metadata rather than request content. Token counts are recorded only when the model server reports them.
+
+Run `python evaluations/run.py --mode fake --split heldout` for a plumbing check or `python evaluations/run.py --mode live --split heldout` for Liquid. Use `.\.venv\Scripts\python.exe` on Windows. Output is written to `evaluation-report.json` and `evaluation-report.md`. The fake model supplies the expected answers and is not a model-quality benchmark. The initial generated dataset and metrics are incomplete; see the audit and Phase 1 report before drawing conclusions.
+
+The planned portable architecture uses the ESP32 for display, encoder and INMP441 capture and the Samsung A55 for BLE, Whisper and Liquid. Candidate microphone GPIO 16, 17 and 18 require physical verification. Later work covers durable inbox, timers, memory, permissions and outbox; goals and contextual memory; free-only Exa discovery; feedback; and Hugging Face trajectory training. The laptop is for development and evaluation.
+
 Pocket is an in-progress personal agent with a small physical interface. The prototype connects an ESP32-S3, a 240 × 280 TFT and a rotary encoder to a Python agent on a laptop. The goal is to capture thoughts and tasks, manage reminders and memories, and eventually surface relevant information proactively.
 
 ## What works today

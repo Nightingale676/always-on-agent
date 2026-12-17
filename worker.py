@@ -1,6 +1,7 @@
 import json
 import argparse
 import time
+from telemetry import traced, span
 
 from notifier import ConsoleNotifier, Notifier
 from storage import (
@@ -13,6 +14,7 @@ from storage import (
 )
 
 
+@traced("worker.poll")
 def run_once(notifier: Notifier | None = None):
     notifier = notifier or ConsoleNotifier()
     due_reminders = get_due_reminders()
@@ -33,21 +35,18 @@ def run_once(notifier: Notifier | None = None):
 
     processed = 0
     while event := claim_pending_event():
-        try:
-            if event["event_type"] != "reminder_due":
-                raise ValueError(f"Unsupported event type: {event['event_type']}")
-
-            payload = json.loads(event["payload"])
-            notifier.notify(
-                "Reminder due",
-                f"{payload['task']} ({payload['date']} at {payload['time']})",
-            )
-            mark_reminder_completed(payload["reminder_id"])
-            complete_event(event["id"])
-            processed += 1
-        except Exception as error:
-            fail_event(event["id"], str(error))
-            raise
+        with span("worker.event", **{"event.id": event["id"], "event.type": event["event_type"]}):
+            try:
+                if event["event_type"] != "reminder_due":
+                    raise ValueError(f"Unsupported event type: {event['event_type']}")
+                payload = json.loads(event["payload"])
+                notifier.notify("Reminder due", f"{payload['task']} ({payload['date']} at {payload['time']})")
+                mark_reminder_completed(payload["reminder_id"])
+                complete_event(event["id"])
+                processed += 1
+            except Exception as error:
+                fail_event(event["id"], str(error))
+                raise
 
     return processed
 

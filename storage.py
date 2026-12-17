@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from datetime_utils import AGENT_TIMEZONE
+from telemetry import span, attributes
 
 
 DATABASE_PATH = Path(
@@ -14,6 +15,13 @@ DATABASE_PATH = Path(
 
 @contextmanager
 def connect():
+    with span("storage.transaction"):
+        with _connect() as connection:
+            yield connection
+
+
+@contextmanager
+def _connect():
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     try:
@@ -108,9 +116,11 @@ def add_scratchpad_item(text):
     if not text.strip():
         raise ValueError("Item text must not be empty")
     with connect() as connection:
-        return connection.execute(
+        item_id = connection.execute(
             "INSERT INTO scratchpad_items (text) VALUES (?)", (text,)
         ).lastrowid
+        attributes(**{"scratchpad.item_id": item_id, "storage.operation": "scratchpad.insert"})
+        return item_id
 
 
 def get_scratchpad_items():
@@ -300,6 +310,7 @@ def add_event(event_type: str, payload: str, deduplication_key: str | None = Non
                 (deduplication_key,),
             ).fetchone()
             return existing["id"] if existing else None
+        attributes(**{"event.id": cursor.lastrowid, "event.type": event_type})
         return cursor.lastrowid
 
 

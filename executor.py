@@ -1,6 +1,10 @@
 from storage import add_memory, add_reminder, add_scratchpad_item, get_memories, get_reminders, get_scratchpad_items
 from datetime_utils import normalize_reminder
 from scratchpad_bridge import MAX_ITEMS, snapshot_messages
+from telemetry import span, attributes, content_attributes
+from trajectories import event
+from contextlib import redirect_stdout
+import sys
 
 
 def create_reminder(arguments):
@@ -30,14 +34,17 @@ def save_memory(arguments):
 def add_scratchpad(arguments):
     items = get_scratchpad_items()
     if len(items) >= MAX_ITEMS:
+        attributes(**{"tool.outcome": "rejected_capacity"})
         print(f"Scratchpad is full for the current Pocket sync limit ({MAX_ITEMS} items).")
         return
     try:
         snapshot_messages([*items, {"id": 1, "text": arguments.text, "done": 0}])
     except ValueError as error:
+        attributes(**{"tool.outcome": "rejected_invalid_item"})
         print(f"Cannot add this item to Pocket yet: {error}")
         return
     item_id = add_scratchpad_item(arguments.text)
+    attributes(**{"tool.outcome": "saved", "scratchpad.item_id": item_id})
     print(f"Scratchpad item {item_id} saved: {arguments.text}")
 
 
@@ -68,6 +75,36 @@ def handle_no_action(arguments):
 
 
 def execute_tool(tool_call):
+    with span("tool.execute", **{"tool.name": tool_call.tool}):
+        content_attributes(**{"input.value": tool_call.model_dump(), "input.mime_type": "application/json"})
+        event("tool_started", tool_call=tool_call.model_dump())
+        class OutputTee:
+            def __init__(self, stream):
+                self.stream = stream
+                self.parts = []
+
+            def write(self, text):
+                self.parts.append(text)
+                return self.stream.write(text)
+
+            def flush(self):
+                self.stream.flush()
+        output = OutputTee(sys.stdout)
+        try:
+            with redirect_stdout(output):
+                result = _execute_tool(tool_call)
+        except Exception as error:
+            event("tool_error", error_type=type(error).__name__, message=str(error), observation="".join(output.parts))
+            raise
+        observation = "".join(output.parts)
+        kind = "tool_rejected" if observation.startswith(("Cannot add", "Scratchpad is full")) else "tool_result"
+        attributes(**{"tool.execution_outcome": "rejected" if kind == "tool_rejected" else "completed"})
+        content_attributes(**{"output.value": observation})
+        event(kind, result=result, observation=observation)
+        return result
+
+
+def _execute_tool(tool_call):
     if tool_call.tool == "create_reminder":
         return create_reminder(tool_call.arguments)
 

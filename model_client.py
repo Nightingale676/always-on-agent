@@ -4,6 +4,7 @@ from collections.abc import Callable
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from telemetry import span, content_attributes, content_enabled
 
 
 class ModelClient(Protocol):
@@ -49,8 +50,27 @@ class LlamaCppClient:
         )
 
         try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
-                result = json.load(response)
+            with span("model.inference", **{"llm.model_name": self.model, "quantization": os.getenv("POCKET_MODEL_QUANTIZATION", "unknown")}) as inference:
+                content_attributes(**{"input.value": messages, "input.mime_type": "application/json"})
+                if content_enabled():
+                    for index, message in enumerate(messages):
+                        content_attributes(**{f"llm.input_messages.{index}.message.role": message["role"],
+                                              f"llm.input_messages.{index}.message.content": message["content"]})
+                with urlopen(request, timeout=self.timeout_seconds) as response:
+                    result = json.load(response)
+                usage = result.get("usage") or {}
+                if inference:
+                    for source, target in (("prompt_tokens", "prompt"), ("completion_tokens", "completion"), ("total_tokens", "total")):
+                        count = usage.get(source)
+                        if isinstance(count, int) and not isinstance(count, bool) and count >= 0:
+                            inference.set_attribute("llm.token_count." + target, count)
+                choices = result.get("choices") or []
+                message = choices[0].get("message", {}) if choices and isinstance(choices[0], dict) else {}
+                output = message.get("content")
+                if isinstance(output, str):
+                    content_attributes(**{"output.value": output,
+                                          "llm.output_messages.0.message.role": message.get("role", "assistant"),
+                                          "llm.output_messages.0.message.content": output})
         except HTTPError as error:
             details = error.read().decode("utf-8", errors="replace")
             raise RuntimeError(

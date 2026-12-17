@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "groups": [
+    {"category": "scratchpad", "tool": "add_scratchpad", "templates": ["Add {item} to my scratchpad", "Put {item} on my scratchpad"], "items": ["buy milk", "read the blog", "call the dentist", "finish the report", "book a haircut", "pack my bag", "water the plants", "review notes", "write an outline", "buy batteries"]},
+    {"category": "memory", "tool": "save_memory", "templates": ["Remember that I {item}", "Please remember I {item}"], "items": ["prefer tea", "like quiet cafes", "live in Pune", "work on robotics", "enjoy hiking", "prefer mornings", "like blue", "study French", "avoid dairy", "enjoy chess"]},
+    {"category": "clarification", "tool": "ask_clarification", "templates": ["Remind me to {item} tomorrow", "Tomorrow remind me to {item}"], "items": ["study", "call Mira", "read", "exercise", "send the report", "buy milk", "cook dinner", "water plants", "pay rent", "check email"]},
+    {"category": "abstention", "tool": "no_action", "templates": ["What is {item}?", "Explain {item}"], "items": ["photosynthesis", "gravity", "a volcano", "a photon", "an atom", "rain", "a river", "a galaxy", "electricity", "a cloud"]},
+    {"category": "multi_intent", "tool": "ask_clarification", "templates": ["Add {item} to my scratchpad and remember I prefer tea", "Remember I prefer tea and add {item} to my scratchpad"], "items": ["buy milk", "read the blog", "call Mira", "exercise", "review notes", "buy batteries", "write an outline", "pack my bag", "water plants", "finish the report"]}
+  ]
+}
