@@ -1,6 +1,8 @@
 """Generate local comparison artifacts from completed Phoenix experiments."""
 import argparse
 import json
+import math
+import statistics
 from pathlib import Path
 from phoenix.client import Client
 from evaluations.run import metrics
@@ -19,8 +21,12 @@ def main():
         rows = [run['output'] for run in exp['task_runs']]
         if len(rows) != 50:
             raise ValueError(f'{label}: expected 50 completed cases, got {len(rows)}')
+        inference = sorted(duration for row in rows for duration in row.get('inference_latency_seconds', []))
         out[label] = {'experiment_id': experiment_id, 'metadata': exp['experiment_metadata'],
                       'metrics': metrics(rows),
+                      'inference_latency_seconds': {'count': len(inference),
+                          'p50': statistics.median(inference) if inference else None,
+                          'p95': inference[math.ceil(len(inference) * .95) - 1] if inference else None},
                       'token_usage': {key: (sum(record[key] for row in rows for record in row.get('token_usage', []))
                                             if sum(len(row.get('token_usage', [])) for row in rows) == sum(len(row.get('attempts', [])) for row in rows)
                                             and all(key in record for row in rows for record in row.get('token_usage', []))
@@ -32,7 +38,7 @@ def main():
                                        for cap in ('supported', 'unsupported')},
                       'results': rows,
                       'needs_human_argument_review': [r['id'] for r in rows if r['tool_correct'] and not r['argument_correct']
-                                                     and r['expected']['tool'] in ('add_scratchpad', 'save_memory')]}
+                                                     and r['expected']['tool'] in ('add_scratchpad', 'save_memory', 'create_reminder')]}
     path = Path(args.output)
     path.with_suffix('.json').write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding='utf-8')
     lines = ['# Phase 1F experiment comparison', '', '| Experiment | Tool | End-to-end | Unintended writes | Clarification | Abstention |',
@@ -47,7 +53,7 @@ def main():
                   'Full per-case results and category metrics are in the JSON report.'])
     for label, data in out.items():
         flagged = data['needs_human_argument_review']
-        lines.append(f"- {label}: {len(flagged)} scratchpad/memory argument mismatches require human review: " + (', '.join(flagged) if flagged else 'none'))
+        lines.append(f"- {label}: {len(flagged)} scratchpad, memory or reminder argument mismatches require human review: " + (', '.join(flagged) if flagged else 'none'))
     path.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(f'Wrote {path.with_suffix(".json")} and {path.with_suffix(".md")}')
 

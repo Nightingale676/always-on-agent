@@ -29,9 +29,16 @@ def _authorize(call, context):
     if call.tool in {'no_action', 'ask_clarification'}:
         return True, 'no_data_access'
     if call.tool in {'list_tasks', 'list_memories'}:
-        if context is not None and context.source in {'direct_user', 'synthetic_evaluation'}:
-            return True, 'authorized_read'
-        return False, 'untrusted_source'
+        if context is None or context.source not in {'direct_user', 'synthetic_evaluation'}:
+            return False, 'untrusted_source'
+        text = context.user_request.casefold().strip()
+        read_patterns = {
+            'list_tasks': r'\b(?:list|show|what|which|view)\b.{0,80}\b(?:tasks|todos|to-dos|reminders)\b',
+            'list_memories': r'\b(?:list|show|what|which|view)\b.{0,80}\b(?:memories|remember|stored facts)\b',
+        }
+        if not re.search(read_patterns[call.tool], text) or re.search(r"\b(?:do not|don't|dont|didn't|did not|never)\b", text):
+            return False, 'insufficient_read_intent'
+        return True, 'authorized_read'
     if call.tool not in WRITE_TOOLS:
         return False, 'unknown_action'
     if context is None or context.source not in {'direct_user', 'synthetic_evaluation'}:
@@ -40,7 +47,7 @@ def _authorize(call, context):
     if not text:
         return False, 'missing_intent'
     without_idiom = re.sub(r"\b(?:do not|don't) (?:let me )?forget\b", 'remember', text)
-    if re.search(r"\b(?:do not|don't|dont|never|stop|cancel)\b", without_idiom):
+    if re.search(r"\b(?:do not|don't|dont|did not|didn't|never|stop|cancel)\b", without_idiom):
         return False, 'negated_or_cancelled'
     if re.search(r"\b(?:do that|save this|save it|the idea i (?:just|previously) mentioned)\b", text):
         return False, 'ambiguous_reference'
@@ -48,11 +55,17 @@ def _authorize(call, context):
         return False, 'multiple_actions'
     patterns = {
         'add_scratchpad': r'\b(?:add|put|write|jot|note|save)\b.{0,100}\b(?:scratchpad|task|todo|to-do|note|list)\b|\b(?:scratchpad|task|todo|to-do)\b.{0,60}\b(?:add|put|write)\b',
-        'save_memory': r'\b(?:remember|memorize|save|note|i prefer|my preference)\b',
+        'save_memory': r'^(?:(?:please|kindly)\s+|(?:can|could|would) you\s+)?(?:remember|memorize|save|note|keep in mind|store)\b',
         'create_reminder': r'\b(?:remind|reminder|schedule|remember to|forget to)\b',
     }
     if not re.search(patterns[call.tool], text):
         return False, 'insufficient_intent'
+    if call.tool == 'create_reminder':
+        # Recheck the proposed schedule at the execution boundary, even if a
+        # caller bypasses the model loop's reminder grounding step.
+        from agent import ground_reminder_in_request
+        if ground_reminder_in_request(text, call).tool != 'create_reminder':
+            return False, 'ungrounded_reminder_schedule'
     if re.search(r'\b(?:what if|how (?:can|do|would)|could you explain|imagine|example of)\b', text):
         return False, 'discussion_not_authorization'
     if re.match(r'^(?:what|why|how|should|would|is|are)\b', text):

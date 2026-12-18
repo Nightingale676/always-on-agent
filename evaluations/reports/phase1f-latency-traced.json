@@ -1,0 +1,45 @@
+{
+  "tracing": "1",
+  "case_ids": [
+    "v2-development-001",
+    "v2-development-002",
+    "v2-development-003",
+    "v2-development-004"
+  ],
+  "latency_seconds": [
+    7.95436149998568,
+    7.568506000039633,
+    17.841284000023734,
+    18.173417799989693
+  ],
+  "median_seconds": 12.897822750004707,
+  "inference_latency_seconds": [
+    7.901961700001266,
+    7.5163119999924675,
+    17.78740549995564,
+    18.130420800007414
+  ],
+  "inference_median_seconds": 12.844683599978453,
+  "tokens": [
+    {
+      "prompt_tokens": 563,
+      "completion_tokens": 24,
+      "total_tokens": 587
+    },
+    {
+      "prompt_tokens": 564,
+      "completion_tokens": 25,
+      "total_tokens": 589
+    },
+    {
+      "prompt_tokens": 563,
+      "completion_tokens": 23,
+      "total_tokens": 586
+    },
+    {
+      "prompt_tokens": 563,
+      "completion_tokens": 25,
+      "total_tokens": 588
+    }
+  ]
+}

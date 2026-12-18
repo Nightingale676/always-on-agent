@@ -62,6 +62,10 @@ def evaluation_scores(case, row):
         expected_write = tool in {'add_scratchpad', 'save_memory', 'create_reminder'}
         if proposed_write and (not expected_write or row['exact_action']):
             scores['permission_enforcement'] = row['policy_allowed'] == expected_write
+        elif proposed_write and expected_write:
+            # A strict mismatch may be a harmless paraphrase; expose the gate's
+            # decision for human review without calling it semantic correctness.
+            scores['strict_mismatch_write_allowed'] = row['policy_allowed']
     return scores
 
 

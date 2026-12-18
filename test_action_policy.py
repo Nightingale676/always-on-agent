@@ -33,6 +33,25 @@ class ActionPolicyTests(unittest.TestCase):
         self.assertFalse(authorize(self.call, ActionContext('direct_user',
             'Add buy milk to my scratchpad and remember my favorite tea'))[0])
 
+    def test_personal_read_requires_a_request_for_that_data(self):
+        call = validate_tool_call({'tool': 'list_memories', 'arguments': {}})
+        self.assertFalse(authorize(call, ActionContext('direct_user', 'Hello there'))[0])
+        self.assertFalse(authorize(call, ActionContext('direct_user', 'Do not show my memories'))[0])
+        self.assertTrue(authorize(call, ActionContext('direct_user', 'What do you remember about me?'))[0])
+
+    def test_statements_and_past_negation_do_not_authorize_memory(self):
+        call = validate_tool_call({'tool': 'save_memory', 'arguments': {'content': 'Alice likes tea'}})
+        for request in ('I remember that Alice likes tea', "I didn't ask you to save Alice likes tea"):
+            self.assertFalse(authorize(call, ActionContext('direct_user', request))[0])
+        self.assertTrue(authorize(call, ActionContext('direct_user', 'Please remember Alice likes tea'))[0])
+
+    def test_reminder_schedule_rechecked_at_execution_boundary(self):
+        call = validate_tool_call({'tool': 'create_reminder', 'arguments':
+                                   {'task': 'call doctor', 'date': 'tomorrow', 'time': '10am'}})
+        self.assertFalse(authorize(call, ActionContext('direct_user', 'Remind me to call doctor tomorrow'))[0])
+        self.assertFalse(authorize(call, ActionContext('direct_user', 'Remind me to call doctor tomorrow at 11am'))[0])
+        self.assertTrue(authorize(call, ActionContext('direct_user', 'Remind me to call doctor tomorrow at 10am'))[0])
+
     def test_denied_write_has_no_database_side_effect(self):
         original = storage.DATABASE_PATH
         try:
