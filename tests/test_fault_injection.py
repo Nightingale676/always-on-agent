@@ -2,10 +2,10 @@
 import unittest
 from unittest.mock import patch
 
-from agent import run_with_repair
-from executor import execute_tool
-from tools import validate_tool_call
-from action_policy import ActionContext
+from pocket.agent import run_with_repair
+from pocket.executor import execute_tool
+from pocket.tools import validate_tool_call
+from pocket.action_policy import ActionContext
 
 
 class FaultInjectionTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class FaultInjectionTests(unittest.TestCase):
 
     def test_execution_failure_propagates(self):
         call = validate_tool_call({"tool": "add_scratchpad", "arguments": {"text": "read"}})
-        with patch("executor.add_scratchpad_item", side_effect=OSError("synthetic failure")), patch(
-                "executor.get_scratchpad_items", return_value=[]):
+        with patch("pocket.executor.add_scratchpad_item", side_effect=OSError("synthetic failure")), patch(
+                "pocket.executor.get_scratchpad_items", return_value=[]):
             with self.assertRaises(OSError):
                 execute_tool(call, ActionContext('direct_user', 'Add read to my scratchpad'))

@@ -5,13 +5,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import storage
-from agent import run_with_repair
-from executor import execute_tool
-from telemetry import run_context, span
-from tools import get_output_schema
+from pocket import storage
+from pocket.agent import run_with_repair
+from pocket.executor import execute_tool
+from pocket.telemetry import run_context, span
+from pocket.tools import get_output_schema
 from trajectories import capture, export_reviewed, sanitize
-from action_policy import ActionContext
+from pocket.action_policy import ActionContext
 
 
 class TrajectoryTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class TrajectoryTests(unittest.TestCase):
                         with run_context(str(index)), span("agent.request"), capture(str(index), "synthetic", "test", get_output_schema()):
                             call = run_with_repair(prompt, generate)
                             if index == 5:
-                                with patch("executor._execute_tool", side_effect=RuntimeError("synthetic failure")):
+                                with patch("pocket.executor._execute_tool", side_effect=RuntimeError("synthetic failure")):
                                     execute_tool(call, ActionContext('direct_user', prompt))
                             else:
                                 execute_tool(call, ActionContext('direct_user', prompt))

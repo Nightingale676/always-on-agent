@@ -1,13 +1,13 @@
 import sys
 import os
 
-from agent import run_with_repair
-from executor import execute_tool
-from model_client import LlamaCppClient, as_generator
-from tools import get_output_schema
-from telemetry import span, request_id, flush, run_context, content_attributes
+from pocket.agent import run_with_repair
+from pocket.executor import execute_tool
+from pocket.model_client import LlamaCppClient, as_generator
+from pocket.tools import get_output_schema
+from pocket.telemetry import span, request_id, flush, run_context, content_attributes
 from trajectories import capture
-from action_policy import ActionContext
+from pocket.action_policy import ActionContext
 
 
 def main():

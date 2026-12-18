@@ -1,10 +1,10 @@
 import json
 import argparse
 import time
-from telemetry import traced, span
+from pocket.telemetry import traced, span
 
-from notifier import ConsoleNotifier, Notifier
-from storage import (
+from pocket.notifier import ConsoleNotifier, Notifier
+from pocket.storage import (
     add_event,
     claim_pending_event,
     complete_event,

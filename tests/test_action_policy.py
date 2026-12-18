@@ -1,10 +1,10 @@
 import unittest
 import tempfile
 from pathlib import Path
-from action_policy import ActionContext, authorize
-from executor import execute_tool
-import storage
-from tools import validate_tool_call
+from pocket.action_policy import ActionContext, authorize
+from pocket.executor import execute_tool
+from pocket import storage
+from pocket.tools import validate_tool_call
 
 
 class ActionPolicyTests(unittest.TestCase):

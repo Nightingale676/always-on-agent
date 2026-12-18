@@ -7,8 +7,8 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-import telemetry
-from model_client import LlamaCppClient
+from pocket import telemetry
+from pocket.model_client import LlamaCppClient
 
 
 class Response:
@@ -36,7 +36,7 @@ class OpenInferenceTests(unittest.TestCase):
         messages = [{"role": "user", "content": "synthetic private input"}]
         with patch.object(telemetry, "_tracer", provider.get_tracer("test")), patch.dict(
                 os.environ, {"POCKET_SYNTHETIC_PHOENIX_CONTENT": content}), patch(
-                "model_client.urlopen", return_value=Response(body)):
+                "pocket.model_client.urlopen", return_value=Response(body)):
             self.assertEqual(LlamaCppClient().generate(messages, {}), "synthetic output")
         return dict(exporter.get_finished_spans()[0].attributes)
 

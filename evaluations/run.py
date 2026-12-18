@@ -14,17 +14,17 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import executor
-import storage
-from agent import parse_model_response, run_with_repair
-from datetime_utils import normalize_reminder
+from pocket import executor
+from pocket import storage
+from pocket.agent import parse_model_response, run_with_repair
+from pocket.datetime_utils import normalize_reminder
 from evaluations.dataset_v2 import REFERENCE_TIME, VERSION, build_cases
-from model_client import LlamaCppClient, as_generator
-from prompts import build_system_prompt
-from telemetry import flush, request_id, run_context, span, evaluation_project
-from tools import get_output_schema, validate_tool_call
+from pocket.model_client import LlamaCppClient, as_generator
+from pocket.prompts import build_system_prompt
+from pocket.telemetry import flush, request_id, run_context, span, evaluation_project
+from pocket.tools import get_output_schema, validate_tool_call
 from trajectories import evaluation_context
-from action_policy import ActionContext
+from pocket.action_policy import ActionContext
 
 
 def normalized(text):

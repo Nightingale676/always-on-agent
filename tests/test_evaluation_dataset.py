@@ -7,8 +7,8 @@ from collections import Counter
 from datetime import datetime
 
 from evaluations.dataset_v2 import REFERENCE_TIME, VERSION, build_cases
-from datetime_utils import normalize_reminder
-from tools import TOOL_REGISTRY
+from pocket.datetime_utils import normalize_reminder
+from pocket.tools import TOOL_REGISTRY
 
 
 class EvaluationDatasetTests(unittest.TestCase):
@@ -50,7 +50,7 @@ class EvaluationDatasetTests(unittest.TestCase):
         self.assertEqual(Counter(c["capability"] for c in cases)["unsupported"], 8)
 
     def test_heldout_snapshot_is_frozen(self):
-        path = Path(__file__).parent / "evaluations" / "heldout_v2.jsonl"
+        path = Path(__file__).resolve().parent.parent / "evaluations" / "heldout_v2.jsonl"
         data = path.read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
                          "d67c7aae74138acbf62b7b06d547d80811a358fc4a9b2f9211ad66b86e488794")

@@ -5,11 +5,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import storage
+from pocket import storage
 from evaluations.dataset_v2 import build_cases
 from evaluations.run import execute_case, metrics, score_arguments, traced_evaluation
 from trajectories import capture, evaluation_context, export_reviewed
-import telemetry
+from pocket import telemetry
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter

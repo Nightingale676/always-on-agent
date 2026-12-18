@@ -1,11 +1,11 @@
 import unittest
 from datetime import datetime
 
-from datetime_utils import AGENT_TIMEZONE, normalize_reminder
-from notifier import ConsoleNotifier
-from storage import get_due_reminders
+from pocket.datetime_utils import AGENT_TIMEZONE, normalize_reminder
+from pocket.notifier import ConsoleNotifier
+from pocket.storage import get_due_reminders
 
-from agent import run_with_repair
+from pocket.agent import run_with_repair
 
 
 class AgentHarnessTests(unittest.TestCase):

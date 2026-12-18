@@ -6,10 +6,10 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from prompts import build_system_prompt
-from tools import validate_tool_call, get_output_schema
-from datetime_utils import _parse_time
-from telemetry import span, traced, attributes, request_id, current_run_id
+from pocket.prompts import build_system_prompt
+from pocket.tools import validate_tool_call, get_output_schema
+from pocket.datetime_utils import _parse_time
+from pocket.telemetry import span, traced, attributes, request_id, current_run_id
 from trajectories import event
 
 

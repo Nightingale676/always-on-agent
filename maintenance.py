@@ -1,8 +1,8 @@
 import argparse
 from datetime import datetime, timedelta
 
-from datetime_utils import AGENT_TIMEZONE
-from storage import evict_completed_reminders, evict_memories
+from pocket.datetime_utils import AGENT_TIMEZONE
+from pocket.storage import evict_completed_reminders, evict_memories
 
 
 def main():

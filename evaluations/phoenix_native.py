@@ -177,13 +177,12 @@ def import_baseline(client, split):
 def run_experiment(client, split, name, case_id=None):
     """Run the actual agent harness over each canonical dataset example."""
     from evaluations.run import traced_evaluation
-    from model_client import LlamaCppClient
-    from prompts import build_system_prompt
-    from tools import get_output_schema
-    from telemetry import flush, request_id
+    from pocket.model_client import LlamaCppClient
+    from pocket.prompts import build_system_prompt
+    from pocket.tools import get_output_schema
+    from pocket.telemetry import flush, request_id
     from trajectories import evaluation_context
-    import storage
-
+    from pocket import storage
     os.environ["POCKET_TRACING"] = "1"
     os.environ["POCKET_SYNTHETIC_PHOENIX_CONTENT"] = "1"
     dataset = sync_dataset(client, split)
@@ -203,7 +202,7 @@ def run_experiment(client, split, name, case_id=None):
                              "dataset_sha256": checksum(canonical_cases(split)),
                              "evaluator_version": "pocket-v2-strict-1",
                              "permission_policy": os.getenv('POCKET_PERMISSION_POLICY', '1'),
-                             "policy_sha256": hashlib.sha256((Path(__file__).resolve().parents[1] / 'action_policy.py').read_bytes()).hexdigest() if (Path(__file__).resolve().parents[1] / 'action_policy.py').exists() else 'not-installed',
+                             "policy_sha256": hashlib.sha256((Path(__file__).resolve().parents[1] / 'pocket' / 'action_policy.py').read_bytes()).hexdigest() if (Path(__file__).resolve().parents[1] / 'pocket' / 'action_policy.py').exists() else 'not-installed',
                              "reliability_prompt": os.getenv('POCKET_RELIABILITY_PROMPT', '1'),
                              "prompt_version": "sha256:" + hashlib.sha256(build_system_prompt().encode()).hexdigest(),
                              "git_worktree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),

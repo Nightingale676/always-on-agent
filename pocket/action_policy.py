@@ -2,7 +2,7 @@
 import re
 from dataclasses import dataclass
 
-from telemetry import span
+from pocket.telemetry import span
 
 WRITE_TOOLS = frozenset({'add_scratchpad', 'save_memory', 'create_reminder'})
 
@@ -63,7 +63,7 @@ def _authorize(call, context):
     if call.tool == 'create_reminder':
         # Recheck the proposed schedule at the execution boundary, even if a
         # caller bypasses the model loop's reminder grounding step.
-        from agent import ground_reminder_in_request
+        from pocket.agent import ground_reminder_in_request
         if ground_reminder_in_request(text, call).tool != 'create_reminder':
             return False, 'ungrounded_reminder_schedule'
     if re.search(r'\b(?:what if|how (?:can|do|would)|could you explain|imagine|example of)\b', text):

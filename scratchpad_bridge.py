@@ -1,8 +1,8 @@
 """Sync a bounded scratchpad snapshot with Pocket over Bluetooth."""
 import argparse
 import asyncio
-from telemetry import traced, span, attributes
-from storage import add_scratchpad_item, get_scratchpad_items, set_scratchpad_done
+from pocket.telemetry import traced, span, attributes
+from pocket.storage import add_scratchpad_item, get_scratchpad_items, set_scratchpad_done
 
 WRITE_UUID = "cc4e0002-8c19-4c70-a82a-f5201117a902"
 NOTIFY_UUID = "cc4e0003-8c19-4c70-a82a-f5201117a902"

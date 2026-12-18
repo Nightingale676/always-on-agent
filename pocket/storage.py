@@ -4,12 +4,12 @@ from datetime import datetime, timedelta
 from contextlib import contextmanager
 from pathlib import Path
 
-from datetime_utils import AGENT_TIMEZONE
-from telemetry import span, attributes
+from pocket.datetime_utils import AGENT_TIMEZONE
+from pocket.telemetry import span, attributes
 
 
 DATABASE_PATH = Path(
-    os.getenv("ALWAYS_ON_DB", Path(__file__).with_name("always_on.db"))
+    os.getenv("ALWAYS_ON_DB", Path(__file__).resolve().parent.parent / "always_on.db")
 )
 
 

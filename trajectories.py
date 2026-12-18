@@ -49,7 +49,7 @@ def event(kind, **data):
         if kind in {"tool_error", "tool_rejected"}:
             record["outcome"] = "failed"
         if os.getenv("POCKET_SYNTHETIC_PHOENIX_CONTENT") == "1":
-            from telemetry import attributes
+            from pocket.telemetry import attributes
             attributes(**{"pocket.synthetic." + kind: json.dumps(entry, ensure_ascii=False)})
 
 
@@ -112,7 +112,7 @@ def export_reviewed(source, reviews, destination):
         target = review.get("corrected_response", attempt["response"])
         if not isinstance(target, str):
             target = json.dumps(target, ensure_ascii=False)
-        from tools import validate_tool_call
+        from pocket.tools import validate_tool_call
         try:
             validate_tool_call(json.loads(target))
         except (ValueError, TypeError):

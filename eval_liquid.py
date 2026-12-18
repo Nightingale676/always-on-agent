@@ -1,9 +1,9 @@
 """Evaluate local model routing without executing tools or modifying data."""
 from time import perf_counter
 
-from agent import run_with_repair
-from model_client import LlamaCppClient, as_generator
-from tools import get_output_schema
+from pocket.agent import run_with_repair
+from pocket.model_client import LlamaCppClient, as_generator
+from pocket.tools import get_output_schema
 
 CASES = (
     ("Remember that I prefer tea", "save_memory"),

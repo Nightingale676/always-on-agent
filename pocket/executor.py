@@ -1,12 +1,12 @@
-from storage import add_memory, add_reminder, add_scratchpad_item, get_memories, get_reminders, get_scratchpad_items
-from datetime_utils import normalize_reminder
+from pocket.storage import add_memory, add_reminder, add_scratchpad_item, get_memories, get_reminders, get_scratchpad_items
+from pocket.datetime_utils import normalize_reminder
 from scratchpad_bridge import MAX_ITEMS, snapshot_messages
-from telemetry import span, attributes, content_attributes
+from pocket.telemetry import span, attributes, content_attributes
 from trajectories import event
 from contextlib import redirect_stdout
 import sys
-from action_policy import authorize
-from tools import validate_tool_call
+from pocket.action_policy import authorize
+from pocket.tools import validate_tool_call
 
 
 def create_reminder(arguments):

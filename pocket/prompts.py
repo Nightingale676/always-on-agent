@@ -1,4 +1,4 @@
-from tools import TOOL_DESCRIPTIONS
+from pocket.tools import TOOL_DESCRIPTIONS
 import os
 
 

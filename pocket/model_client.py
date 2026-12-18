@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from telemetry import span, content_attributes, content_enabled
+from pocket.telemetry import span, content_attributes, content_enabled
 
 
 class ModelClient(Protocol):

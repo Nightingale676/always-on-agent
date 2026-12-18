@@ -3,9 +3,7 @@ import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 
-import storage
-
-
+from pocket import storage
 class StorageSafetyTests(unittest.TestCase):
     def test_sql_like_text_is_stored_as_data(self):
         original_path = storage.DATABASE_PATH
