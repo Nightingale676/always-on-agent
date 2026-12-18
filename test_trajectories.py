@@ -11,6 +11,7 @@ from executor import execute_tool
 from telemetry import run_context, span
 from tools import get_output_schema
 from trajectories import capture, export_reviewed, sanitize
+from action_policy import ActionContext
 
 
 class TrajectoryTests(unittest.TestCase):
@@ -21,7 +22,7 @@ class TrajectoryTests(unittest.TestCase):
             ("Remind me to study tomorrow", ['{"tool":"ask_clarification","arguments":{"question":"What time?"}}']),
             ("Add buy milk to my scratchpad", ['{}', '{"tool":"add_scratchpad","arguments":{"text":"buy milk"}}']),
             ("What is a cloud?", ['{"tool":"no_action","arguments":{"reason":"No action"}}']),
-            ("Add a note", ['{"tool":"add_scratchpad","arguments":{"text":"test"}}']),
+            ("Add a test note", ['{"tool":"add_scratchpad","arguments":{"text":"test"}}']),
         ]
         original = storage.DATABASE_PATH
         try:
@@ -35,9 +36,9 @@ class TrajectoryTests(unittest.TestCase):
                             call = run_with_repair(prompt, generate)
                             if index == 5:
                                 with patch("executor._execute_tool", side_effect=RuntimeError("synthetic failure")):
-                                    execute_tool(call)
+                                    execute_tool(call, ActionContext('direct_user', prompt))
                             else:
-                                execute_tool(call)
+                                execute_tool(call, ActionContext('direct_user', prompt))
                     except RuntimeError:
                         if index != 5:
                             raise

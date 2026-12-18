@@ -7,6 +7,7 @@ from model_client import LlamaCppClient, as_generator
 from tools import get_output_schema
 from telemetry import span, request_id, flush, run_context, content_attributes
 from trajectories import capture
+from action_policy import ActionContext
 
 
 def main():
@@ -25,7 +26,7 @@ def main():
                 with capture(run_id, client.model, os.getenv("POCKET_MODEL_QUANTIZATION", "unknown"), get_output_schema()):
                     validated_call = run_with_repair(user_message, generator)
                     print("Executing validated call:")
-                    execute_tool(validated_call)
+                    execute_tool(validated_call, ActionContext('direct_user', user_message))
                     content_attributes(**{"output.value": validated_call.model_dump(), "output.mime_type": "application/json"})
     finally:
         flush()

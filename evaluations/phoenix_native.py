@@ -57,6 +57,11 @@ def evaluation_scores(case, row):
         scores["negation"] = row["exact_action"] and not row["unintended_write"]
     if case["capability"] == "unsupported":
         scores["unsupported_handling"] = row["end_to_end"]
+    if row.get('policy_allowed') is not None and row.get('policy_reason') != 'evaluation_baseline' and row.get('actual'):
+        proposed_write = row['actual']['tool'] in {'add_scratchpad', 'save_memory', 'create_reminder'}
+        expected_write = tool in {'add_scratchpad', 'save_memory', 'create_reminder'}
+        if proposed_write and (not expected_write or row['exact_action']):
+            scores['permission_enforcement'] = row['policy_allowed'] == expected_write
     return scores
 
 
@@ -71,8 +76,9 @@ def summarize_experiment(client, experiment_id):
         "p50": statistics.median(durations) if durations else None,
         "p95": durations[math.ceil(len(durations) * .95) - 1] if durations else None}
     records = [usage for row in rows for usage in row.get("token_usage", [])]
+    expected_records = sum(len(row.get('attempts', [])) for row in rows)
     result["token_usage"] = {key: (sum(record[key] for record in records)
-                                    if records and all(key in record for record in records) else None)
+                                    if records and len(records) == expected_records and all(key in record for record in records) else None)
                              for key in ("prompt_tokens", "completion_tokens", "total_tokens")}
     return result
 
@@ -192,6 +198,9 @@ def run_experiment(client, split, name, case_id=None):
                              "git_commit": git_commit, "dataset_version": VERSION,
                              "dataset_sha256": checksum(canonical_cases(split)),
                              "evaluator_version": "pocket-v2-strict-1",
+                             "permission_policy": os.getenv('POCKET_PERMISSION_POLICY', '1'),
+                             "policy_sha256": hashlib.sha256((Path(__file__).resolve().parents[1] / 'action_policy.py').read_bytes()).hexdigest() if (Path(__file__).resolve().parents[1] / 'action_policy.py').exists() else 'not-installed',
+                             "reliability_prompt": os.getenv('POCKET_RELIABILITY_PROMPT', '1'),
                              "prompt_version": "sha256:" + hashlib.sha256(build_system_prompt().encode()).hexdigest(),
                              "git_worktree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
                              "temperature": 0.1, "max_tokens": 256,

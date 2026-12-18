@@ -5,6 +5,7 @@ from unittest.mock import patch
 from agent import run_with_repair
 from executor import execute_tool
 from tools import validate_tool_call
+from action_policy import ActionContext
 
 
 class FaultInjectionTests(unittest.TestCase):
@@ -32,4 +33,4 @@ class FaultInjectionTests(unittest.TestCase):
         with patch("executor.add_scratchpad_item", side_effect=OSError("synthetic failure")), patch(
                 "executor.get_scratchpad_items", return_value=[]):
             with self.assertRaises(OSError):
-                execute_tool(call)
+                execute_tool(call, ActionContext('direct_user', 'Add read to my scratchpad'))

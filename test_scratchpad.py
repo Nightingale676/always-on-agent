@@ -7,6 +7,7 @@ from scratchpad_bridge import snapshot_messages, send_snapshot
 import asyncio
 from agent import run_with_repair
 from executor import execute_tool
+from action_policy import ActionContext
 
 
 class ScratchpadTests(unittest.TestCase):
@@ -17,7 +18,7 @@ class ScratchpadTests(unittest.TestCase):
                 storage.DATABASE_PATH = Path(directory) / "scratchpad.db"
                 response = '{"tool":"add_scratchpad","arguments":{"text":"Café"}}'
                 call = run_with_repair("Add Café to my scratchpad", lambda _: response)
-                execute_tool(call)
+                execute_tool(call, ActionContext('direct_user', 'Add Café to my scratchpad'))
                 self.assertEqual(storage.get_scratchpad_items(), [])
         finally:
             storage.DATABASE_PATH = original
@@ -29,7 +30,7 @@ class ScratchpadTests(unittest.TestCase):
                 storage.DATABASE_PATH = Path(directory) / "scratchpad.db"
                 response = '{"tool":"add_scratchpad","arguments":{"text":"Read blog"}}'
                 call = run_with_repair("Add read blog to my scratchpad", lambda _: response)
-                execute_tool(call)
+                execute_tool(call, ActionContext('direct_user', 'Add read blog to my scratchpad'))
                 self.assertEqual(storage.get_scratchpad_items()[0]["text"], "Read blog")
                 self.assertEqual(len(storage.get_memories()), 0)
         finally:

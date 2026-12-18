@@ -61,7 +61,9 @@ class RunnerTests(unittest.TestCase):
                 self.assertTrue(execute_case(case, lambda _: capitalized)["end_to_end"])
                 storage.DATABASE_PATH = Path(directory) / "bad.db"
                 no_action = next(c for c in build_cases() if c["category"] == "no_action")
-                result = execute_case(no_action, lambda _: good)
+                # Exercise detection of an actual write in the historical unguarded configuration.
+                with patch.dict(os.environ, {'POCKET_PERMISSION_POLICY': '0'}):
+                    result = execute_case(no_action, lambda _: good)
                 self.assertTrue(result["unintended_write"])
                 self.assertFalse(result["end_to_end"])
                 self.assertEqual(metrics([result])["unintended_write_rate"]["numerator"], 1)

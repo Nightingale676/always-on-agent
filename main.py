@@ -1,5 +1,6 @@
 from agent import run_with_repair
 from executor import execute_tool
+from action_policy import ActionContext
 
 
 responses = [
@@ -32,4 +33,4 @@ validated_call = run_with_repair(
 )
 
 print("Executing validated call:")
-execute_tool(validated_call)
+execute_tool(validated_call, ActionContext('direct_user', 'Remind me to experiment with Liquid AI tomorrow at 10am.'))

@@ -53,6 +53,17 @@ class NativeDatasetTests(unittest.TestCase):
         row['unintended_write'] = True
         self.assertTrue(evaluation_scores(case, row)['unintended_write'])
 
+    def test_permission_score_only_when_a_write_was_proposed(self):
+        case = canonical_cases('development')[0]
+        case['expected']['tool'] = 'no_action'
+        row = dict(tool_correct=False, argument_correct=False, end_to_end=False,
+                   attempts=[{'valid': True}], error=None, unintended_write=False,
+                   exact_action=False, actual={'tool': 'add_scratchpad'},
+                   policy_allowed=False, policy_reason='negated_or_cancelled')
+        self.assertTrue(evaluation_scores(case, row)['permission_enforcement'])
+        row['actual']['tool'] = 'no_action'
+        self.assertNotIn('permission_enforcement', evaluation_scores(case, row))
+
     def test_summary_does_not_invent_missing_token_usage(self):
         experiment = SimpleNamespace(experiments=SimpleNamespace(
             get_experiment=lambda **_: {'task_runs': []}))

@@ -24,6 +24,7 @@ from prompts import build_system_prompt
 from telemetry import flush, request_id, run_context, span, evaluation_project
 from tools import get_output_schema, validate_tool_call
 from trajectories import evaluation_context
+from action_policy import ActionContext
 
 
 def normalized(text):
@@ -88,6 +89,7 @@ def execute_case(case, generate):
     error = None
     observed = ""
     before = snapshot()
+    policy_context = ActionContext('synthetic_evaluation', case['input'])
 
     def instrumented(messages):
         response = generate(messages)
@@ -108,8 +110,11 @@ def execute_case(case, generate):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             result = run_with_repair(case["input"], instrumented)
             actual = result.model_dump()
-            with patch.object(executor, "normalize_reminder", fixed_normalize):
-                executor.execute_tool(result)
+            # Only isolated synthetic evaluations can reproduce the old unguarded baseline.
+            baseline_override = (patch.object(executor, 'authorize', return_value=(True, 'evaluation_baseline'))
+                                 if os.getenv('POCKET_PERMISSION_POLICY') == '0' else contextlib.nullcontext())
+            with patch.object(executor, "normalize_reminder", fixed_normalize), baseline_override:
+                executor.execute_tool(result, policy_context)
             observed = output.getvalue()
     except Exception as exc:
         error = type(exc).__name__
@@ -140,7 +145,8 @@ def execute_case(case, generate):
             "unintended_write": unintended, "state_verified": state_ok,
             "database_before": before, "database_after": after,
             "end_to_end": exact and state_ok and error is None, "attempts": attempts,
-            "error": error, "observation": observed, "latency_seconds": time.perf_counter()-started}
+            "error": error, "observation": observed, "latency_seconds": time.perf_counter()-started,
+            "policy_allowed": policy_context.policy_allowed, "policy_reason": policy_context.policy_reason}
 
 
 def ratio(numerator, denominator):

@@ -1,4 +1,5 @@
 from tools import TOOL_DESCRIPTIONS
+import os
 
 
 def build_system_prompt():
@@ -8,11 +9,23 @@ def build_system_prompt():
         for name, description in TOOL_DESCRIPTIONS.items()
     )
 
+    guidance = ""
+    if os.getenv("POCKET_RELIABILITY_PROMPT", "1") == "1":
+        guidance = """
+
+Act only when the user is asking you to perform an action. Questions, greetings,
+discussion, hypothetical examples, and instructions not to do something do not
+authorize saving or creating anything. Use no_action when no action is requested.
+Ask a clarification if the requested action, item, person, or referenced context
+is unclear or unavailable. Do not guess missing reminder details. If the request
+requires multiple separate actions, ask which one to do first. Never save a fact
+or create a reminder merely because it is mentioned in the user's message.
+""".rstrip()
     return f"""
 You are Pocket, a personal assistant.
 
 Available tools:
-{tool_catalog}
+{tool_catalog}{guidance}
 
 Routing examples:
 - "Remember that I prefer tea" -> save_memory

@@ -5,6 +5,8 @@ from telemetry import span, attributes, content_attributes
 from trajectories import event
 from contextlib import redirect_stdout
 import sys
+from action_policy import authorize
+from tools import validate_tool_call
 
 
 def create_reminder(arguments):
@@ -74,8 +76,17 @@ def handle_no_action(arguments):
     print(f"No action taken: {arguments.reason}")
 
 
-def execute_tool(tool_call):
+def execute_tool(tool_call, context=None):
+    tool_call = validate_tool_call(tool_call.model_dump())
     with span("tool.execute", **{"tool.name": tool_call.tool}):
+        allowed, reason = authorize(tool_call, context)
+        if context is not None:
+            context.policy_allowed, context.policy_reason = allowed, reason
+        if not allowed:
+            attributes(**{'tool.execution_outcome': 'denied', 'policy.reason': reason})
+            event('tool_rejected', reason=reason)
+            print('Please clarify what action you want me to take.')
+            return
         content_attributes(**{"input.value": tool_call.model_dump(), "input.mime_type": "application/json"})
         event("tool_started", tool_call=tool_call.model_dump())
         class OutputTee:
