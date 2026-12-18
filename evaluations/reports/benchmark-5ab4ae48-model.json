@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "name": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M",
+      "model": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M",
+      "modified_at": "",
+      "size": "",
+      "digest": "",
+      "type": "model",
+      "description": "",
+      "tags": [
+        ""
+      ],
+      "capabilities": [
+        "completion"
+      ],
+      "parameters": "",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "",
+        "families": [
+          ""
+        ],
+        "parameter_size": "",
+        "quantization_level": ""
+      }
+    }
+  ],
+  "object": "list",
+  "data": [
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M",
+      "aliases": [
+        "LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M"
+      ],
+      "tags": [],
+      "object": "model",
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "created": 1797516146,
+      "owned_by": "llamacpp",
+      "meta": {
+        "vocab_type": 2,
+        "n_vocab": 65536,
+        "n_ctx": 8448,
+        "n_ctx_train": 128000,
+        "n_embd": 2048,
+        "n_params": 1170340608,
+        "size": 728509440,
+        "ftype": "Q4_K - Medium"
+      }
+    }
+  ]
+}

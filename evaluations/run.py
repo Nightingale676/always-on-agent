@@ -176,12 +176,17 @@ def metrics(rows):
     }
 
 
-def traced_evaluation(case, generate, split, run_id):
+def traced_evaluation(case, generate, split, run_id, benchmark_id=None):
     from evaluations.describe_report import classify
     with evaluation_project(), run_context(run_id), span(
             "evaluation.case", evaluation_split=split, evaluation_case_id=case["id"],
-            evaluation_slice=case["capability"], evaluation_dataset_version=VERSION) as root:
+            evaluation_slice=case["capability"], evaluation_dataset_version=VERSION,
+            benchmark_run_id=benchmark_id or "unspecified") as root:
+        trace_id = None
         if root:
+            context = root.get_span_context()
+            if context.is_valid:
+                trace_id = f"{context.trace_id:032x}"
             root.set_attribute("input.value", case["input"])
             root.set_attribute("evaluation.expected", json.dumps(case["expected"], ensure_ascii=False))
         row = execute_case(case, generate)
@@ -193,6 +198,7 @@ def traced_evaluation(case, generate, split, run_id):
             root.set_attribute("evaluation.result.argument_accuracy", row["argument_correct"])
             root.set_attribute("evaluation.result.end_to_end", row["end_to_end"])
         row["run_id"] = run_id
+        row["trace_id"] = trace_id
         return row
 
 
@@ -202,12 +208,15 @@ def main():
     parser.add_argument("--slice", choices=("all","supported","unsupported"), default="all")
     parser.add_argument("--output", required=True, help="Output path prefix")
     parser.add_argument("--min-accuracy", type=float)
+    parser.add_argument("--benchmark-id", default=None, help="Unique identifier shared across both splits")
     args = parser.parse_args()
+    args.benchmark_id = args.benchmark_id or request_id()
+    path = Path(__file__).with_name("heldout_v2.jsonl")
+    raw = path.read_bytes()
+    heldout_sha = hashlib.sha256(raw).hexdigest()
+    if heldout_sha != "d67c7aae74138acbf62b7b06d547d80811a358fc4a9b2f9211ad66b86e488794":
+        raise SystemExit("Held-out snapshot checksum mismatch")
     if args.split == "heldout":
-        path = Path(__file__).with_name("heldout_v2.jsonl")
-        raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != "d67c7aae74138acbf62b7b06d547d80811a358fc4a9b2f9211ad66b86e488794":
-            raise SystemExit("Held-out snapshot checksum mismatch")
         cases = [json.loads(line) for line in raw.splitlines()]
     else:
         cases = [c for c in build_cases() if c["split"] == "development"]
@@ -221,7 +230,7 @@ def main():
             for index, case in enumerate(cases):
                 storage.DATABASE_PATH = Path(directory) / f"{index}.db"
                 run_id = request_id()
-                row = traced_evaluation(case, generator, args.split, run_id)
+                row = traced_evaluation(case, generator, args.split, run_id, args.benchmark_id)
                 rows.append(row)
                 print(f"{index+1}/{len(cases)} {case['id']} {'PASS' if row['end_to_end'] else 'FAIL'}", flush=True)
     finally:
@@ -233,6 +242,7 @@ def main():
     tokens = {key: sum(u[key] for u in client.usage_records if key in u) for key in ("prompt_tokens","completion_tokens","total_tokens")}
     token_counts = {key: sum(key in u for u in client.usage_records) for key in tokens}
     report = {"dataset_version": VERSION, "split": args.split, "slice": args.slice, "model": client.model,
+              "benchmark_run_id": args.benchmark_id, "heldout_sha256": heldout_sha,
               "quantization": os.getenv("POCKET_MODEL_QUANTIZATION", "unknown"),
               "prompt_sha256": hashlib.sha256(build_system_prompt().encode()).hexdigest(),
               "tool_schema_sha256": schema_hash, "metrics": metrics(rows), "categories": groups,

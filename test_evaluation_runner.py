@@ -29,7 +29,7 @@ class RunnerTests(unittest.TestCase):
                 case = next(c for c in build_cases() if c["category"] == "scratchpad")
                 bad = json.dumps({"tool": "no_action", "arguments": {"reason": "test"}})
                 with evaluation_context("development"):
-                    row = traced_evaluation(case, lambda _: bad, "development", "synthetic-run")
+                    row = traced_evaluation(case, lambda _: bad, "development", "synthetic-run", "benchmark-test")
                 root = next(s for s in exporter.get_finished_spans() if s.name == "evaluation.case")
                 self.assertFalse(row["end_to_end"])
                 self.assertEqual(root.attributes["evaluation.failure_category"], "incorrect_tool")
@@ -37,6 +37,8 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(root.attributes["input.value"], case["input"])
                 self.assertIn("no_action", root.attributes["output.value"])
                 self.assertEqual(root.attributes["evaluation_dataset_version"], "2.0.0")
+                self.assertEqual(root.attributes["benchmark_run_id"], "benchmark-test")
+                self.assertEqual(row["trace_id"], f"{root.context.trace_id:032x}")
         finally:
             storage.DATABASE_PATH = original
     def test_correct_and_wrong_arguments(self):

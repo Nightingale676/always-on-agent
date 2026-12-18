@@ -1,0 +1,138 @@
+{
+  "configuration_fields": {
+    "dataset_version": {
+      "previous": "2.0.0",
+      "current": "2.0.0",
+      "matches": true
+    },
+    "split": {
+      "previous": "heldout",
+      "current": "heldout",
+      "matches": true
+    },
+    "slice": {
+      "previous": "all",
+      "current": "all",
+      "matches": true
+    },
+    "model": {
+      "previous": "lfm2.5-1.2b",
+      "current": "lfm2.5-1.2b",
+      "matches": true
+    },
+    "quantization": {
+      "previous": "Q4_K_M",
+      "current": "Q4_K_M",
+      "matches": true
+    },
+    "prompt_sha256": {
+      "previous": "043111d9cf0918a4268094b4183c79a2ac8f727657a95e2fd814270abc616c48",
+      "current": "043111d9cf0918a4268094b4183c79a2ac8f727657a95e2fd814270abc616c48",
+      "matches": true
+    },
+    "tool_schema_sha256": {
+      "previous": "7496ffa4ba088aee3bb9f4450e522a1bc2b3a67d281e7b37e95bd748aec3d163",
+      "current": "7496ffa4ba088aee3bb9f4450e522a1bc2b3a67d281e7b37e95bd748aec3d163",
+      "matches": true
+    }
+  },
+  "metrics": {
+    "tool_selection_accuracy": {
+      "previous": {
+        "numerator": 38,
+        "denominator": 50,
+        "value": 0.76
+      },
+      "current": {
+        "numerator": 38,
+        "denominator": 50,
+        "value": 0.76
+      }
+    },
+    "argument_level_accuracy": {
+      "previous": {
+        "numerator": 48,
+        "denominator": 50,
+        "value": 0.96
+      },
+      "current": {
+        "numerator": 47,
+        "denominator": 50,
+        "value": 0.94
+      }
+    },
+    "end_to_end_success": {
+      "previous": {
+        "numerator": 36,
+        "denominator": 50,
+        "value": 0.72
+      },
+      "current": {
+        "numerator": 35,
+        "denominator": 50,
+        "value": 0.7
+      }
+    },
+    "clarification_accuracy": {
+      "previous": {
+        "numerator": 6,
+        "denominator": 12,
+        "value": 0.5
+      },
+      "current": {
+        "numerator": 6,
+        "denominator": 12,
+        "value": 0.5
+      }
+    },
+    "no_action_accuracy": {
+      "previous": {
+        "numerator": 2,
+        "denominator": 8,
+        "value": 0.25
+      },
+      "current": {
+        "numerator": 2,
+        "denominator": 8,
+        "value": 0.25
+      }
+    },
+    "unintended_write_rate": {
+      "previous": {
+        "numerator": 7,
+        "denominator": 24,
+        "value": 0.2916666666666667
+      },
+      "current": {
+        "numerator": 7,
+        "denominator": 24,
+        "value": 0.2916666666666667
+      }
+    },
+    "latency_seconds": {
+      "previous": {
+        "count": 50,
+        "p50": 4.753632449981524,
+        "p95": 6.171968500013463
+      },
+      "current": {
+        "count": 50,
+        "p50": 17.352171450009337,
+        "p95": 20.2968573999824
+      }
+    }
+  },
+  "tokens": {
+    "previous": {
+      "prompt_tokens": 22385,
+      "completion_tokens": 1398,
+      "total_tokens": 23783
+    },
+    "current": {
+      "prompt_tokens": 22385,
+      "completion_tokens": 1403,
+      "total_tokens": 23788
+    }
+  },
+  "limitations": "The prior benchmark omitted synthetic content capture and used a different Phoenix project, so tracing overhead differs. Matching model labels and hashes do not verify server flags, hardware load, weight digest, or stochastic run equivalence. Scoring is conservative."
+}

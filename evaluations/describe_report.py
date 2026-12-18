@@ -35,6 +35,14 @@ def classify(row):
 
 def enrich(path):
     report = json.loads(path.read_text(encoding="utf-8"))
+    for section in [report["metrics"], *report["categories"].values(), *report["capabilities"].values()]:
+        failures = section["validation_failure_rate"]
+        total = failures["denominator"]
+        successes = total - failures["numerator"]
+        section["validation_success_rate"] = {
+            "numerator": successes, "denominator": total,
+            "value": successes / total if total else None,
+        }
     failures = [r for r in report["results"] if not r["end_to_end"]]
     for row in failures:
         row["failure_type"] = classify(row)
@@ -44,6 +52,8 @@ def enrich(path):
             f"Dataset {report['dataset_version']}, split {report['split']}, model {report['model']}, quantization {report['quantization']}.",
             f"Prompt hash: {report['prompt_sha256']}", f"Schema hash: {report['tool_schema_sha256']}", "",
             "## Metrics", ""]
+    if report.get("benchmark_run_id"):
+        text[2:2] = [f"Benchmark run ID: {report['benchmark_run_id']}", ""]
     if "rescore" in report:
         text[2:2] = [f"Scoring correction: {report['rescore']['method']} {report['rescore']['changes']}", ""]
     for name, value in report["metrics"].items():
@@ -58,7 +68,7 @@ def enrich(path):
     text += [f"- {key}: {json.dumps(value['end_to_end_success'])}" for key, value in report["categories"].items()]
     text += ["", "## All cases", ""]
     for row in report["results"]:
-        text.append(f"- {row['id']} [{row['capability']}, {row['category']}] {row['input']} — expected {json.dumps(row['expected'], ensure_ascii=False)}; actual {json.dumps(row['actual'], ensure_ascii=False)}; result {'pass' if row['end_to_end'] else row.get('failure_type')}; error {row['error']}.")
+        text.append(f"- {row['id']} [{row['capability']}, {row['category']}] {row['input']} — expected {json.dumps(row['expected'], ensure_ascii=False)}; actual {json.dumps(row['actual'], ensure_ascii=False)}; result {'pass' if row['end_to_end'] else row.get('failure_type')}; error {row['error']}; Phoenix trace {row.get('trace_id')}.")
     text += ["", "## Future work", "", "Review lexical and clarification mismatches by hand, expand out-of-distribution cases, and address supported failure categories on the development split. Do not tune against this held-out run. Capture provider and runtime configuration when comparing latency."]
     path.with_suffix(".md").write_text("\n".join(text) + "\n", encoding="utf-8")
 
