@@ -6,7 +6,7 @@ The historical notes below describe earlier prototypes. The current baseline and
 
 Current priority: Milestone 1A is Home and Scratchpad with clearly labelled, volatile demo data. Validate display speed and physical controls before adding Memory and Discover. GPIO5 is the recorded vertical axis, with positive raw movement meaning up. Confirm horizontal direction on the device. Real changes require durable host acknowledgment. Due reminders should display an acknowledgement action; snooze follows host support.
 
-Prototype: open sketches/pocket_demo/pocket_demo.ino in Arduino IDE, select ESP32S3 Dev Module and the board's serial port, and install Adafruit GFX plus Adafruit ST7735 and ST7789. Use the actual board's flash/PSRAM settings; this prototype does not require PSRAM. Keep the joystick centred during startup. Open Serial Monitor at 115200 baud for page_us, selection_us and toggle_us. Collect at least 30 samples per interaction to calculate median and p95, then compare with the previous sketch using equivalent instrumentation. Hardware direction, visible redraw and timing remain unverified. This first prototype clears page content in strips; full-page buffered rendering and a selectable software SPI fallback remain outstanding.
+The earlier bee and joystick prototype has been removed. The active firmware is `sketches/field_notes_ble/field_notes_ble.ino` and uses the rotary encoder.
 
 Repository inspection: Python already has reminders, memories, SQLite events, a worker, and model validation. Scratchpad, BLE bridge, discovery, Android integration, and voice remain future work. The existing hardware-SPI dashboard compiled, but device timing and control mapping have not been verified.
 

@@ -55,7 +55,7 @@ The USB capture message ends at diagnostics. The reminder worker does not call L
 | Listening and processing | Mocked | Home long press prints serial capture JSON with `demo:true` and clears its notice after two seconds. No recording, submit on release, processing or backend status. |
 | Error and disconnect display | Partially implemented | BLE pending, unconfirmed, reconnect and waiting states; explicit canvas allocation error. No unified microphone/model errors or durable offline edits. |
 | Windows bidirectional BLE | Implemented and verified | User screenshots show connection, sync, reconnect and saved completion. User confirmed real Liquid item on TFT. |
-| Android BLE diagnostic | Implemented and verified | Prior phone screenshots show `POCKET-TEST`, write of text visible on TFT and subscribed notify characteristic with `BUTTON`. This used [diagnostic sketch](../sketches/pocket_ble_test/pocket_ble_test.ino#L60). |
+| Android BLE diagnostic | Implemented and verified | Prior phone screenshots show `POCKET-TEST`, write of text visible on TFT and subscribed notify characteristic with `BUTTON`. The diagnostic sketch was subsequently removed. |
 | Android production flow and laptop independence | Not implemented | No Android app, service, native runtime integration or active scratchpad interoperability test on Android. A previously reported manual Liquid run on A55 is a separate experiment. |
 | USB host integration | Partially implemented | Serial at 115200 for diagnostics and demo JSON. No USB ingestion service, framing or acknowledgement in active path. |
 | Local model routing | Implemented and verified | Desktop suite and live smoke test below. One selected action per request. |
