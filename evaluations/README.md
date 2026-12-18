@@ -13,3 +13,24 @@ All dates are interpreted relative to 2026-12-17 12:00 in Asia/Kolkata. For an e
 Validate with `python -m unittest test_evaluation_dataset test_fault_injection -v`. Tests validate case schema, argument types, fixed dates, split uniqueness and frozen held-out bytes. They do not use the user's database.
 
 Pass the same unique `--benchmark-id` to the development and held-out commands to group their Phoenix traces and reports. If omitted, each invocation generates a separate ID. Set `POCKET_SYNTHETIC_PHOENIX_CONTENT=1` only for synthetic data to make model messages and tool outputs visible in Phoenix. Evaluation traces are routed to `Pocket-Evaluations`; held-out examples are excluded from trajectory capture.
+
+## Native Phoenix experiments (work in progress)
+
+The native integration uses the two checked-in JSONL snapshots as its source. It checks both checksums and refuses to overwrite a differing Phoenix dataset. Start Phoenix with a persistent working directory, then in another PowerShell window run:
+
+```powershell
+$env:PHOENIX_WORKING_DIR = 'C:/Users/Pooja/Downloads/always-on/.phoenix'
+.\.venv\Scripts\python.exe evaluations/phoenix_native.py sync
+.\.venv\Scripts\python.exe evaluations/phoenix_native.py import-baseline
+$env:POCKET_MODEL_QUANTIZATION = 'Q4_K_M'
+.\.venv\Scripts\python.exe -u evaluations/phoenix_native.py run --split development --name 'My development experiment'
+.\.venv\Scripts\python.exe evaluations/phoenix_native.py summarize --experiment-id '<experiment-id>'
+```
+
+The baseline import uses the existing benchmark JSON reports and Phoenix traces; it does not rerun the model. It refuses to import again when that experiment name already exists. Each native run invokes the existing evaluation harness against an isolated database. Its synthetic prompts and outputs are visible in Phoenix; held-out trajectories are blocked. Earlier JSON and Markdown reports remain the authoritative baseline artifacts. Verify historical outputs, denominators and trace links with `python -m evaluations.verify_phoenix` while the original local Phoenix database is running.
+
+The development JSONL snapshot was added in Phase 1E by serializing the 50 existing `build_cases()` development entries; no examples were changed. Its LF-normalized file SHA-256 is `1cffdde5793dd4aaa602308947658114631855e295dec81903dcc531517d4ebc`. The held-out snapshot and its existing checksum are unchanged. A live synthetic single-case check recorded 3.65 seconds end-to-end, 3.58 seconds inference and 447 prompt / 24 completion tokens. One-case percentiles describe that one case and are not benchmark latency estimates. The old baseline does not have the new per-run latency fields; its original reports and trace spans remain available.
+
+The initial imported baseline and the experiment named `Pocket native integration check unchanged model` have an **incorrect Phoenix unintended_write denominator**: their original annotations cover all 50 cases, rather than only cases where no write was expected. Do not interpret those original Phoenix percentages as the benchmark's unintended-write rate. The reports retain the correct denominator. The separately named `strict_v2_unintended_write` annotation covers eligible cases only. Future experiment runs annotate only eligible cases. The integration experiment also predates the current operational-metrics additions, and must not be treated as their verification.
+
+To compare the two initial development experiments, open [the local Phoenix comparison](http://127.0.0.1:6006/datasets/RGF0YXNldDox/compare?experimentId=RXhwZXJpbWVudDox&experimentId=RXhwZXJpbWVudDoz). These IDs refer to this local Phoenix database; on another installation select both experiments in the development dataset and choose Compare.
