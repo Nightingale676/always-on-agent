@@ -5,7 +5,9 @@ import math
 import statistics
 from pathlib import Path
 from phoenix.client import Client
+from collections import Counter
 from evaluations.run import metrics
+from evaluations.describe_report import classify
 
 
 def main():
@@ -24,6 +26,7 @@ def main():
         inference = sorted(duration for row in rows for duration in row.get('inference_latency_seconds', []))
         out[label] = {'experiment_id': experiment_id, 'metadata': exp['experiment_metadata'],
                       'metrics': metrics(rows),
+                      'failure_taxonomy': dict(Counter(classify(row) for row in rows if not row['end_to_end'])),
                       'inference_latency_seconds': {'count': len(inference),
                           'p50': statistics.median(inference) if inference else None,
                           'p95': inference[math.ceil(len(inference) * .95) - 1] if inference else None},
@@ -54,6 +57,9 @@ def main():
     for label, data in out.items():
         flagged = data['needs_human_argument_review']
         lines.append(f"- {label}: {len(flagged)} scratchpad, memory or reminder argument mismatches require human review: " + (', '.join(flagged) if flagged else 'none'))
+        lines.append(f"  Failure categories: {data['failure_taxonomy']}")
+        latency = data['metrics']['latency_seconds']
+        lines.append(f"  Supported success: {fmt(data['capabilities']['supported']['end_to_end_success'])}; unsupported handling: {fmt(data['capabilities']['unsupported']['end_to_end_success'])}; latency P50/P95: {latency['p50']:.2f}s / {latency['p95']:.2f}s; reported token totals: {data['token_usage']}.")
     path.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(f'Wrote {path.with_suffix(".json")} and {path.with_suffix(".md")}')
 

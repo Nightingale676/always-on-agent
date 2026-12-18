@@ -18,6 +18,8 @@ Native local Phoenix datasets and experiment commands are in the [evaluation gui
 
 Tool execution applies a conservative permission check to proposed writes. The caller supplies an explicit source and user request; missing or untrusted sources, negation, unclear references and unsupported multi-action requests can cause a request for clarification. The check uses simple text rules and can reject legitimate wording; it is not a general guarantee against prompt injection. Reading tasks or memories also requires a trusted source. Policy decisions are recorded as privacy-safe trace metadata.
 
+The reviewed policy is experimental and should not be relied on for unattended operation: the held-out evaluation still produced an unintended reminder and blocked legitimate requests. See [Phase 1F analysis](evaluations/PHASE_1F_ANALYSIS.md) for the measured trade-off and the limits of the evaluation.
+
 The planned portable architecture uses the ESP32 for display, encoder and INMP441 capture and the Samsung A55 for BLE, Whisper and Liquid. Candidate microphone GPIO 16, 17 and 18 require physical verification. Later work covers durable inbox, timers, memory, permissions and outbox; goals and contextual memory; free-only Exa discovery; feedback; and Hugging Face trajectory training. The laptop is for development and evaluation.
 
 Pocket is an in-progress personal agent with a small physical interface. The prototype connects an ESP32-S3, a 240 × 280 TFT and a rotary encoder to a Python agent on a laptop. The goal is to capture thoughts and tasks, manage reminders and memories, and eventually surface relevant information proactively.
